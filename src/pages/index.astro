@@ -1,0 +1,299 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ThreeHero from '../components/ThreeHero.astro';
+import StatsStrip from '../components/StatsStrip.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import SectorCard from '../components/SectorCard.astro';
+import PortfolioCard from '../components/PortfolioCard.astro';
+import ProcessTimeline from '../components/ProcessTimeline.astro';
+import FAQ from '../components/FAQ.astro';
+import CTASection from '../components/CTASection.astro';
+import Icon from '../components/Icon.astro';
+import { SERVICES, SECTORS, SITE } from '../config/site';
+import { faqSchema } from '../lib/schema';
+
+const faqs = [
+  {
+    q: 'Apa saja layanan yang bisa dikerjakan dalam satu proyek?',
+    a: 'Enam divisi: sipil dan konstruksi, mekanikal dan plumbing, HVAC, elektrikal, elektronik dan security system, serta fabrikasi ducting. Kombinasi disesuaikan kebutuhan bangunan.',
+  },
+  {
+    q: 'Apakah bisa survei ke pabrik atau kawasan industri?',
+    a: 'Bisa. Tim mengikuti prosedur keselamatan dan izin kerja yang berlaku di kawasan, termasuk safety induction dan penggunaan APD.',
+  },
+  {
+    q: 'Bagaimana penawaran harga disusun?',
+    a: 'Penawaran disusun dari hasil survei dan rincian volume pekerjaan. Material, metode, dan item pekerjaan dicantumkan agar mudah dibandingkan.',
+  },
+  {
+    q: 'Apakah melayani pekerjaan perbaikan skala kecil?',
+    a: 'Ya, selama lingkupnya jelas dan berada di Batam. Pekerjaan kecil tetap disurvei agar perbaikan tidak menimbulkan masalah baru.',
+  },
+  {
+    q: 'Berapa lama waktu pengerjaan?',
+    a: 'Tergantung lingkup, akses lokasi, dan kesiapan area. Jadwal per divisi disusun setelah survei dan disepakati sebelum mobilisasi.',
+  },
+];
+
+const featured = (await getCollection('portfolio'))
+  .filter((item) => item.data.featured)
+  .sort((a, b) => a.data.sortOrder - b.data.sortOrder)
+  .slice(0, 3);
+
+const title = 'Kontraktor Batam | Sipil, Konstruksi & MEP Terpadu';
+const description =
+  'Kontraktor terpadu di Batam untuk sipil, konstruksi, mekanikal, HVAC, elektrikal, security, dan ducting. Satu pintu koordinasi proyek.';
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  keywords={[
+    'kontraktor batam',
+    'jasa kontraktor batam',
+    'kontraktor sipil dan mep batam',
+    'general contractor batam',
+  ]}
+  image="/images/og/og-home-kontraktor-batam.webp"
+  imageWidth={800}
+  imageHeight={447}
+  includeWebsiteSchema
+  jsonLd={[faqSchema(faqs)]}
+>
+  <ThreeHero />
+  <StatsStrip />
+
+  <section class="section" id="layanan">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <p class="eyebrow">Layanan terpadu</p>
+        <h2 class="section-title">Enam divisi teknis dalam satu koordinasi proyek</h2>
+        <p class="lead">
+          Pilih divisi yang sesuai kebutuhan, atau gabungkan beberapa pekerjaan
+          agar jadwal dan titik sambungnya direncanakan bersama sejak awal.
+        </p>
+      </div>
+
+      <div class="grid grid-3">
+        {
+          SERVICES.map((service, index) => (
+            <div data-reveal style={`--reveal-delay: ${index * 60}ms`}>
+              <ServiceCard
+                slug={service.slug}
+                title={service.title}
+                desc={service.desc}
+                icon={service.icon}
+                image={`/images/layanan/${service.slug}.webp`}
+                imageAlt={`${service.title} untuk kebutuhan proyek di Batam`}
+              />
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--surface value-section">
+    <div class="container value-grid">
+      <div class="value-copy" data-reveal>
+        <p class="eyebrow">Satu pintu</p>
+        <h2 class="section-title">Kenapa pekerjaan lintas disiplin lebih aman dikelola satu pintu</h2>
+        <p class="lead">
+          Pada proyek yang melibatkan struktur, pipa, udara, listrik, dan
+          keamanan, masalah paling mahal biasanya bukan harga material, tetapi
+          pekerjaan yang harus dibongkar karena urutannya salah.
+        </p>
+        <a class="btn btn-primary" href={SITE.whatsappHref} target="_blank" rel="noopener">
+          <Icon name="whatsapp" size={18} />
+          Diskusikan Proyek Anda
+        </a>
+      </div>
+
+      <div class="value-list">
+        {
+          [
+            {
+              icon: 'target',
+              title: 'Satu titik tanggung jawab',
+              body: 'Klien tidak perlu menjadi penghubung antar vendor yang saling menunggu. Koordinasi teknis dan jadwal ada di satu meja.',
+            },
+            {
+              icon: 'layers',
+              title: 'Urutan kerja tersinkron',
+              body: 'Pekerjaan sipil, pipa, ducting, kabel, dan finishing disusun berurutan agar tidak saling merusak.',
+            },
+            {
+              icon: 'shield',
+              title: 'Siap standar komersial dan industri',
+              body: 'Terbiasa dengan aturan K3 kawasan industri, jam kerja khusus, dan area yang tetap beroperasi.',
+            },
+            {
+              icon: 'clipboard',
+              title: 'RAB terbuka dan terukur',
+              body: 'Volume, material, dan metode tercantum dalam penawaran sehingga bisa diperiksa tim purchasing.',
+            },
+          ].map((item, index) => (
+            <article class="value-item" data-reveal style={`--reveal-delay: ${index * 70}ms`}>
+              <span class="value-icon"><Icon name={item.icon} size={21} /></span>
+              <div>
+                <h3>{item.title}</h3>
+                <p>{item.body}</p>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="sektor">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <p class="eyebrow">Sektor properti</p>
+        <h2 class="section-title">Pendekatan yang disesuaikan dengan jenis bangunan</h2>
+        <p class="lead">
+          Kebutuhan pabrik, mall, kantor, apartemen, ruko, dan hotel berbeda.
+          Mulai dari sektor yang paling dekat dengan properti Anda.
+        </p>
+      </div>
+
+      <div class="grid grid-3">
+        {
+          SECTORS.map((sector, index) => (
+            <div data-reveal style={`--reveal-delay: ${index * 60}ms`}>
+              <SectorCard
+                slug={sector.slug}
+                title={sector.title}
+                desc={sector.desc}
+                icon={sector.icon}
+                image={`/images/sektor/${sector.slug}.webp`}
+                imageAlt={`${sector.title} di Batam`}
+              />
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <ProcessTimeline />
+
+  {
+    featured.length > 0 && (
+      <section class="section section--surface">
+        <div class="container">
+          <div class="section-head" data-reveal>
+            <p class="eyebrow">Lingkup pekerjaan</p>
+            <h2 class="section-title">Contoh pekerjaan yang kami tangani</h2>
+            <p class="lead">
+              Ringkasan lingkup dari beberapa jenis proyek. Detail volume dan
+              spesifikasi selalu disesuaikan setelah survei.
+            </p>
+          </div>
+          <div class="grid grid-3">
+            {featured.map((item, index) => (
+              <div data-reveal style={`--reveal-delay: ${index * 70}ms`}>
+                <PortfolioCard item={item} />
+              </div>
+            ))}
+          </div>
+          <div class="section-more" data-reveal>
+            <a class="btn btn-ghost" href="/portfolio">
+              Lihat semua lingkup pekerjaan
+              <Icon name="arrow" size={16} />
+            </a>
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <FAQ
+    items={faqs}
+    heading="Pertanyaan sebelum memulai proyek"
+    intro="Beberapa hal yang sering ditanyakan pemilik bangunan, tim purchasing, dan facility manager sebelum meminta survei."
+  />
+
+  <CTASection />
+</BaseLayout>
+
+<style>
+  .section-more {
+    display: flex;
+    justify-content: center;
+    margin-top: 2rem;
+  }
+
+  .value-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+    gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: start;
+  }
+
+  .value-copy {
+    position: sticky;
+    top: calc(var(--header-h) + 2rem);
+  }
+
+  .value-copy .btn {
+    margin-top: 0.6rem;
+  }
+
+  .value-list {
+    display: grid;
+    gap: 0.9rem;
+  }
+
+  .value-item {
+    display: flex;
+    gap: 1rem;
+    padding: 1.3rem;
+    border: 1px solid var(--c-line);
+    border-radius: var(--radius-sm);
+    background: #fff;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
+  }
+
+  .value-item:hover {
+    transform: translateX(4px);
+    box-shadow: var(--shadow-md);
+  }
+
+  .value-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--c-soft);
+    color: var(--c-primary);
+  }
+
+  .value-item h3 {
+    margin-bottom: 0.3rem;
+    font-size: 1rem;
+    line-height: 1.4;
+  }
+
+  .value-item p {
+    margin: 0;
+    font-size: 0.87rem;
+    line-height: 1.65;
+    color: var(--c-muted);
+  }
+
+  @media (max-width: 980px) {
+    .value-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .value-copy {
+      position: static;
+    }
+  }
+</style>

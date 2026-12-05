@@ -1,0 +1,554 @@
+---
+import { NAV, SITE } from '../config/site';
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+---
+
+<header class="site-header" data-header>
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <p class="topbar-item">
+        <Icon name="pin" size={14} />
+        <span>Batam &amp; Kepulauan Riau</span>
+      </p>
+      <div class="topbar-right">
+        <p class="topbar-item">
+          <Icon name="clock" size={14} />
+          <span>{SITE.hours}</span>
+        </p>
+        <a class="topbar-item topbar-phone" href={SITE.phoneHref}>
+          <Icon name="phone" size={14} />
+          <span>{SITE.phone}</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="header-main">
+    <div class="container header-inner">
+      <Logo />
+
+      <nav class="nav" id="primary-nav" data-nav-panel aria-label="Navigasi utama">
+        <ul class="nav-list">
+          {
+            NAV.map((item) =>
+              'children' in item && item.children ? (
+                <li class="has-dropdown">
+                  <button
+                    type="button"
+                    class="nav-link nav-toggle"
+                    aria-expanded="false"
+                    data-dropdown-toggle
+                  >
+                    {item.label}
+                    <Icon name="chevron" size={15} class="chev" />
+                  </button>
+                  <div class="dropdown">
+                    <ul class="dropdown-list">
+                      {item.children.map((child) => (
+                        <li>
+                          <a href={child.href}>
+                            {'icon' in child && child.icon && (
+                              <span class="dropdown-icon">
+                                <Icon name={child.icon} size={18} />
+                              </span>
+                            )}
+                            <span class="dropdown-text">
+                              <span>{child.label}</span>
+                              {'desc' in child && child.desc && <small>{child.desc}</small>}
+                            </span>
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </li>
+              ) : (
+                <li>
+                  <a class="nav-link" href={item.href}>
+                    {item.label}
+                  </a>
+                </li>
+              )
+            )
+          }
+        </ul>
+
+        <div class="nav-mobile-cta">
+          <a class="btn btn-primary" href={SITE.whatsappHref} target="_blank" rel="noopener">
+            <Icon name="whatsapp" size={18} />
+            Konsultasi WhatsApp
+          </a>
+          <a class="nav-mobile-phone" href={SITE.phoneHref}>
+            <Icon name="phone" size={16} />
+            {SITE.phone}
+          </a>
+        </div>
+      </nav>
+
+      <div class="header-actions">
+        <a class="header-phone" href={SITE.phoneHref}>
+          <span class="header-phone-icon"><Icon name="phone" size={17} /></span>
+          <span class="header-phone-text">
+            <small>Telepon proyek</small>
+            <strong>{SITE.phone}</strong>
+          </span>
+        </a>
+        <a class="btn btn-primary header-cta" href={SITE.whatsappHref} target="_blank" rel="noopener">
+          Konsultasi
+          <Icon name="arrow" size={17} />
+        </a>
+        <button
+          type="button"
+          class="menu-toggle"
+          aria-expanded="false"
+          aria-controls="primary-nav"
+          aria-label="Buka menu navigasi"
+          data-nav-toggle
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 80;
+    background: rgba(246, 248, 252, 0.92);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid transparent;
+    transition: box-shadow 0.25s var(--ease), border-color 0.25s var(--ease),
+      background-color 0.25s var(--ease);
+  }
+
+  .site-header.is-scrolled {
+    background: rgba(255, 255, 255, 0.94);
+    border-bottom-color: var(--c-line);
+    box-shadow: 0 8px 30px rgba(11, 27, 58, 0.07);
+  }
+
+  .topbar {
+    background: var(--c-ink);
+    color: rgba(255, 255, 255, 0.72);
+    font-size: 0.76rem;
+  }
+
+  .topbar-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 34px;
+  }
+
+  .topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 1.4rem;
+  }
+
+  .topbar-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin: 0;
+    white-space: nowrap;
+  }
+
+  .topbar-phone {
+    color: #fff;
+    font-weight: 600;
+  }
+
+  .topbar-phone:hover {
+    color: var(--c-sky);
+  }
+
+  .header-main {
+    position: relative;
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    min-height: var(--header-h);
+  }
+
+  .nav {
+    margin-left: auto;
+    min-width: 0;
+  }
+
+  .nav-list {
+    display: flex;
+    align-items: center;
+    gap: 0.15rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .nav-list > li {
+    margin: 0;
+    position: relative;
+  }
+
+  .nav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.55rem 0.8rem;
+    border: 0;
+    border-radius: var(--radius-xs);
+    background: transparent;
+    color: var(--c-ink-soft);
+    font-family: var(--font-display);
+    font-size: 0.9rem;
+    font-weight: 550;
+    line-height: 1.2;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: color 0.2s var(--ease), background-color 0.2s var(--ease);
+  }
+
+  .nav-link:hover,
+  .nav-link:focus-visible {
+    color: var(--c-primary);
+    background: rgba(29, 78, 216, 0.06);
+  }
+
+  .chev {
+    transition: transform 0.2s var(--ease);
+    opacity: 0.6;
+  }
+
+  .has-dropdown:hover .chev,
+  .has-dropdown:focus-within .chev,
+  .has-dropdown.is-open .chev {
+    transform: rotate(180deg);
+  }
+
+  .dropdown {
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 0;
+    width: 360px;
+    padding: 0.55rem;
+    background: #fff;
+    border: 1px solid var(--c-line);
+    border-radius: 16px;
+    box-shadow: var(--shadow-lg);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(8px);
+    transition: opacity 0.2s var(--ease), transform 0.2s var(--ease),
+      visibility 0.2s;
+  }
+
+  .has-dropdown:hover .dropdown,
+  .has-dropdown:focus-within .dropdown,
+  .has-dropdown.is-open .dropdown {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  .dropdown-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .dropdown-list li {
+    margin: 0;
+  }
+
+  .dropdown-list a {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    padding: 0.62rem 0.7rem;
+    border-radius: 10px;
+    color: var(--c-ink);
+    font-size: 0.88rem;
+    font-weight: 550;
+    line-height: 1.35;
+  }
+
+  .dropdown-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 32px;
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+    background: var(--c-bg);
+    color: var(--c-primary);
+    transition: background-color 0.2s var(--ease), color 0.2s var(--ease);
+  }
+
+  .dropdown-text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+    min-width: 0;
+  }
+
+  .dropdown-list a:hover {
+    background: var(--c-bg);
+    color: var(--c-primary);
+  }
+
+  .dropdown-list a:hover .dropdown-icon {
+    background: var(--c-primary);
+    color: #fff;
+  }
+
+  .dropdown-list small {
+    font-size: 0.74rem;
+    font-weight: 400;
+    color: var(--c-muted);
+    line-height: 1.4;
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+
+  .header-phone {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    color: var(--c-ink);
+  }
+
+  .header-phone:hover {
+    color: var(--c-primary);
+  }
+
+  .header-phone-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--c-soft);
+    color: var(--c-primary);
+  }
+
+  .header-phone-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+  }
+
+  .header-phone-text small {
+    font-size: 0.66rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--c-muted);
+  }
+
+  .header-phone-text strong {
+    font-family: var(--font-display);
+    font-size: 0.82rem;
+    font-weight: 650;
+    color: var(--c-ink);
+  }
+
+  .header-cta {
+    min-height: 42px;
+    padding: 0.6rem 1.1rem;
+    font-size: 0.86rem;
+  }
+
+  .menu-toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 44px;
+    height: 44px;
+    padding: 0 10px;
+    border: 1px solid var(--c-line-strong);
+    border-radius: 10px;
+    background: #fff;
+    cursor: pointer;
+  }
+
+  .menu-toggle span {
+    display: block;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--c-ink);
+    transition: transform 0.25s var(--ease), opacity 0.25s var(--ease);
+  }
+
+  .menu-toggle[aria-expanded='true'] span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+
+  .menu-toggle[aria-expanded='true'] span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .menu-toggle[aria-expanded='true'] span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+
+  .nav-mobile-cta {
+    display: none;
+  }
+
+  @media (max-width: 1120px) {
+    .header-phone {
+      display: none;
+    }
+
+    .nav-link {
+      padding-inline: 0.6rem;
+      font-size: 0.86rem;
+    }
+  }
+
+  @media (max-width: 960px) {
+    /* backdrop-filter membuat header jadi containing block untuk elemen
+       position:fixed, sehingga panel nav hanya setinggi header. Matikan di
+       mobile agar panel nav menutup layar penuh. */
+    .site-header {
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      background: rgba(255, 255, 255, 0.98);
+    }
+
+    .menu-toggle {
+      display: flex;
+    }
+
+    .header-cta {
+      display: none;
+    }
+
+    .nav {
+      position: fixed;
+      top: calc(var(--header-h) + 34px);
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 70;
+      margin: 0;
+      padding: 1.1rem var(--gutter) 2.5rem;
+      background: #fff;
+      border-top: 1px solid var(--c-line);
+      overflow-y: auto;
+      overflow-x: hidden;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-8px);
+      transition: opacity 0.25s var(--ease), transform 0.25s var(--ease),
+        visibility 0.25s;
+    }
+
+    .nav.is-open {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .nav-list {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0.15rem;
+    }
+
+    .nav-link {
+      width: 100%;
+      justify-content: space-between;
+      padding: 0.95rem 0.4rem;
+      border-bottom: 1px solid var(--c-line);
+      border-radius: 0;
+      font-size: 1.02rem;
+    }
+
+    .dropdown {
+      position: static;
+      width: auto;
+      padding: 0.35rem 0 0.6rem 0.6rem;
+      border: 0;
+      border-radius: 0;
+      box-shadow: none;
+      opacity: 1;
+      visibility: visible;
+      transform: none;
+      display: none;
+    }
+
+    .has-dropdown.is-open .dropdown {
+      display: block;
+    }
+
+    .dropdown-list a {
+      padding: 0.6rem 0.5rem;
+    }
+
+    .nav-mobile-cta {
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+      margin-top: 1.5rem;
+      padding-top: 1.4rem;
+      border-top: 1px solid var(--c-line);
+    }
+
+    .nav-mobile-phone {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: 600;
+      color: var(--c-ink);
+    }
+
+    :global(body.nav-open) {
+      overflow: hidden;
+    }
+  }
+
+  /* Mobile: sembunyikan topbar agar header ringkas dan konten lebih cepat terlihat */
+
+  @media (max-width: 960px) {
+    .topbar {
+      display: none;
+    }
+
+    .nav {
+      top: var(--header-h);
+    }
+  }
+
+  @media (max-width: 560px) {
+    .topbar-right .topbar-item:first-child {
+      display: none;
+    }
+
+    .topbar-inner {
+      justify-content: center;
+    }
+
+    .topbar-right {
+      gap: 0.9rem;
+    }
+  }
+</style>

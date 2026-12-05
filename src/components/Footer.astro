@@ -1,0 +1,272 @@
+---
+import { SERVICES, SECTORS, SITE } from '../config/site';
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import GoogleSourcePreferences from './GoogleSourcePreferences.astro';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <div class="footer-logo">
+        <Logo />
+      </div>
+      <p class="footer-desc">
+        Mitra manajemen proyek dan kontraktor terpadu untuk pekerjaan sipil,
+        konstruksi, mekanikal, plumbing, HVAC, elektrikal, security system, dan
+        fabrikasi ducting di Batam.
+      </p>
+      <ul class="footer-contact">
+        <li>
+          <Icon name="pin" size={17} />
+          <span>{SITE.addressLine}</span>
+        </li>
+        <li>
+          <Icon name="phone" size={17} />
+          <a href={SITE.phoneHref}>{SITE.phone}</a>
+        </li>
+        <li>
+          <Icon name="clock" size={17} />
+          <span>{SITE.hours}</span>
+        </li>
+      </ul>
+      <a class="footer-wa" href={SITE.whatsappHref} target="_blank" rel="noopener">
+        <Icon name="whatsapp" size={19} />
+        Chat WhatsApp
+      </a>
+    </div>
+
+    <nav class="footer-col" aria-label="Layanan">
+      <h2>Layanan</h2>
+      <ul>
+        {SERVICES.map((service) => (
+          <li><a href={`/${service.slug}`}>{service.title}</a></li>
+        ))}
+      </ul>
+    </nav>
+
+    <nav class="footer-col" aria-label="Sektor">
+      <h2>Sektor</h2>
+      <ul>
+        {SECTORS.map((sector) => (
+          <li><a href={`/sektor/${sector.slug}`}>{sector.title}</a></li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="footer-col">
+      <h2>Perusahaan</h2>
+      <ul>
+        <li><a href="/tentang-kami">Tentang Kami</a></li>
+        <li><a href="/portfolio">Portfolio</a></li>
+        <li><a href="/blog">Blog Teknis</a></li>
+        <li><a href="/kontak">Kontak</a></li>
+      </ul>
+      <h2 class="footer-area-title">Area Layanan</h2>
+      <p class="footer-area">{SITE.areas.join(' · ')}</p>
+    </div>
+  </div>
+
+  <div class="container footer-bottom">
+    <p>&copy; {year} {SITE.name}. Seluruh hak cipta dilindungi.</p>
+    <div class="footer-bottom-right">
+      <GoogleSourcePreferences />
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    position: relative;
+    background: var(--c-ink);
+    color: rgba(255, 255, 255, 0.68);
+    font-size: 0.9rem;
+  }
+
+  .site-footer::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.5), transparent);
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1.1fr;
+    gap: clamp(1.8rem, 4vw, 3.5rem);
+    padding-block: clamp(3rem, 6vw, 4.5rem) 2.5rem;
+  }
+
+  .footer-logo {
+    margin-bottom: 1.1rem;
+  }
+
+  .footer-logo :global(.logo-top) {
+    color: rgba(255, 255, 255, 0.55);
+  }
+
+  .footer-logo :global(.logo-bottom) {
+    color: #fff;
+  }
+
+  .footer-desc {
+    max-width: 34ch;
+    margin-bottom: 1.4rem;
+    line-height: 1.7;
+  }
+
+  .footer-contact {
+    display: grid;
+    gap: 0.7rem;
+    margin: 0 0 1.5rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  .footer-contact li {
+    display: flex;
+    gap: 0.65rem;
+    margin: 0;
+    line-height: 1.55;
+  }
+
+  .footer-contact :global(svg) {
+    flex-shrink: 0;
+    margin-top: 0.2rem;
+    color: var(--c-sky);
+  }
+
+  .footer-contact a {
+    color: rgba(255, 255, 255, 0.82);
+  }
+
+  .footer-contact a:hover {
+    color: #fff;
+  }
+
+  .footer-wa {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.6rem 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: var(--radius-pill);
+    color: #fff;
+    font-family: var(--font-display);
+    font-size: 0.84rem;
+    font-weight: 600;
+    transition: background-color 0.2s var(--ease), border-color 0.2s var(--ease);
+  }
+
+  .footer-wa:hover {
+    background: rgba(37, 211, 102, 0.14);
+    border-color: rgba(37, 211, 102, 0.5);
+    color: #fff;
+  }
+
+  .footer-col h2 {
+    margin: 0 0 1rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #fff;
+  }
+
+  .footer-col ul {
+    display: grid;
+    gap: 0.55rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .footer-col li {
+    margin: 0;
+  }
+
+  .footer-col a {
+    color: rgba(255, 255, 255, 0.68);
+  }
+
+  .footer-col a:hover {
+    color: #fff;
+  }
+
+  .footer-area-title {
+    margin-top: 1.6rem;
+  }
+
+  .footer-area {
+    margin: 0;
+    font-size: 0.8rem;
+    line-height: 1.7;
+    color: rgba(255, 255, 255, 0.55);
+  }
+
+  .footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 1.2rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 0.78rem;
+    color: rgba(255, 255, 255, 0.5);
+  }
+
+  .footer-bottom p {
+    margin: 0;
+  }
+
+  .footer-bottom-right {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  @media (max-width: 1000px) {
+    .footer-grid {
+      grid-template-columns: 1.4fr 1fr 1fr;
+    }
+
+    .footer-col:last-child {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0 2rem;
+    }
+
+    .footer-col:last-child h2:first-child {
+      grid-column: 1;
+    }
+  }
+
+  @media (max-width: 700px) {
+    .footer-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .footer-brand {
+      grid-column: 1 / -1;
+    }
+
+    .footer-col:last-child {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .footer-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .footer-bottom {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+</style>

@@ -1,0 +1,69 @@
+# Kontraktor Batam (kontraktorbatam.web.id) — Agent Instructions
+
+## Aturan Komunikasi
+- **Bahasa**: Selalu gunakan Bahasa Indonesia dalam semua respon, pesan, dan percakapan tanpa terkecuali.
+
+## Akses Data
+- **SUMBER-PENGETAHUAN.md** (root project) wajib dibaca untuk data brand, layanan, NAP, area layanan, brand voice, dan arsitektur URL. Ini sumber kebenaran tunggal untuk konten.
+- `panduan_struktur_seo_halaman_single.md`: blueprint 9 section halaman layanan + distribusi keyword.
+- `rencana_30_artikel_gelombang_1.md`: antrean artikel + aturan internal link.
+- Sumber kebenaran teknis: `src/content/` (collections `services`, `sectors`, `portfolio`, `blog`) dan `src/config/site.ts`.
+
+## Skill Penulisan
+- Gunakan skill **`penulis-ahli`** untuk menulis atau mengedit artikel blog. Skill ini menangani humanizer, SEO/GEO, lalu otomatis membaca SUMBER-PENGETAHUAN.md.
+
+## Tech Stack
+- **Framework**: Astro 7.x (output static, `build.format: 'directory'`)
+- **Styling**: CSS custom properties di `src/styles/tokens.css` + `global.css` (tanpa Tailwind)
+- **Content**: Astro Content Collections + loader `glob`
+- **Interaktif**: three.js (hanya homepage, dynamic import), Lenis, IntersectionObserver reveal
+- **Font**: `@fontsource-variable/plus-jakarta-sans` (display) dan `@fontsource-variable/inter` (body)
+
+## Key Commands
+- `npm run dev`: dev server (port 4351 via `_workflow/dev.py`)
+- `npm run build`: build statis ke `dist/`
+- `npm run check`: `astro check` (typecheck)
+- `npm run deploy`: build + upload `dist/` ke cPanel DomaiNesia
+
+## Deployment Target
+
+- **Platform:** DomaiNesia (cPanel Addon Domain)
+- **Target Path:** `/home/apitowpc/kontraktorbatam.web.id/`
+- **Catatan & Metode:** Gunakan skill `cpanel-domainesia`. Perintah cepat: `npm run deploy` (tambahkan `--skip-build` jika `dist/` sudah terbaru, atau `--dry-run` untuk cek target tanpa upload).
+
+### Aturan `.htaccess`
+
+- Sumber kebenaran `.htaccess` ada di `public/.htaccess`, ikut ter-build ke `dist/` dan terunggah setiap deploy.
+- Paksaan HTTPS memakai `%{HTTP:X-Forwarded-Proto}` karena server di balik proxy. Jangan memakai `%{HTTPS}` dan jangan memakai menu **Redirects** cPanel untuk domain ini: keduanya pernah memicu redirect loop di root.
+- Daftar redirect di cPanel (`Mime::list_redirects`) harus kosong untuk domain ini. cPanel menulis dan menghapus baris `.htaccess` miliknya sendiri, sehingga bisa menghapus aturan non-www kita.
+- Cache halaman DomaiNesia menampilkan header `x-dynamic-cache: STALE`; kalau setelah deploy root masih menyajikan redirect lama, minta pemilik membersihkan cache dari panel DomaiNesia. Modul purge tidak tersedia lewat API cPanel di akun ini.
+
+## Project Structure
+- `src/pages/`: rute. Halaman layanan ada di root (`/sipil-konstruksi`), sektor di `/sektor/[slug]`, blog di `/blog`.
+- `src/content/{services,sectors,portfolio,blog}`: konten markdown.
+- `src/layouts/`: `BaseLayout`, `ServiceLayout`, `SectorLayout`, `PageLayout`, `ArticleLayout`.
+- `src/components/`: Header, Footer, SEO, JsonLd, ThreeHero, kartu, FAQ, CTA.
+- `src/lib/`: `schema.ts` (JSON-LD), `articles.ts` (filter draft), `links.ts`.
+- `src/scripts/scroll.ts`: Lenis, reveal, navigasi, dropdown.
+- `public/images/{layanan,sektor,portfolio,blog,og}`: gambar.
+
+## Konvensi Project
+- **Warna**: primary `#1D4ED8`, navy `#0B1B3A`, sky `#38BDF8`, bg `#F6F8FC`.
+- **Slug layanan** memakai `id` koleksi (`sipil-konstruksi`, `mekanikal-plumbing`, `hvac-air-conditioning`, `elektrikal`, `elektronik-security-system`, `fabrikasi-ducting`).
+- **Portfolio** tidak memakai nama klien. Selalu "Lingkup Pekerjaan", filter memakai slug layanan.
+- **Title** 50-60 karakter, **description** 110-160 karakter. Wajib dicek setelah build.
+- Halaman blog memakai `getPublishedArticles()` dari `src/lib/articles.ts` agar `draft: true` tidak terbit.
+- Artikel draft disimpan dengan `draft: true` dan `pubDate`; jangan hapus flag tanpa instruksi.
+- Larangan bahasa: tanpa kata perantara/calo/broker, tanpa em dash, tanpa klaim angka proyek palsu.
+- Hormati `prefers-reduced-motion` untuk semua efek scroll dan three.js.
+
+## Recent Updates & Progress
+- [x] Scaffold Astro, config, tokens, komponen, layout, script scroll.
+- [x] 6 halaman layanan, 6 halaman sektor, homepage, portfolio, tentang-kami, kontak, blog index, 404.
+- [x] Aset publik: favicon (svg/ico/png), webmanifest, OG image, placeholder blueprint.
+- [x] `npm run build` lulus (17 halaman), `astro check` 0 error, audit tautan bersih.
+- [x] Terdaftar di `_workflow/situs.py` sebagai ID 16, port 4351.
+- [x] DNS domain diarahkan ke `ns1/ns2.domainesia.net`, doc root `/home/apitowpc/kontraktorbatam.web.id` aktif, SSL Let's Encrypt terpasang.
+- [x] `target="domainesia"` + `target_dir="kontraktorbatam.web.id"` di `_workflow/situs.py`.
+- [x] Optimasi PageSpeed: CSS di-inline (`inlineStylesheets: 'always'`), font subset latin saja + `preload`, three.js ditunda ke idle dan hanya untuk layar >= 768px, loop three/scroll dihentikan saat tidak terlihat, reflow per frame dihapus.
+- [ ] Terbitkan artikel gelombang 1 (1 draft sudah ada di `src/content/blog`).

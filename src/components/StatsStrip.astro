@@ -1,0 +1,124 @@
+---
+import Icon from './Icon.astro';
+
+const items = [
+  {
+    icon: 'layers',
+    title: '6 divisi terpadu',
+    text: 'Sipil, mekanikal, HVAC, elektrikal, security, dan ducting dalam satu koordinasi.',
+  },
+  {
+    icon: 'target',
+    title: 'Satu pintu tanggung jawab',
+    text: 'Jadwal antar-divisi disusun berurutan agar tidak bongkar pasang ulang.',
+  },
+  {
+    icon: 'shield',
+    title: 'Siap standar K3',
+    text: 'Terbiasa dengan safety induction, APD lengkap, dan izin kerja kawasan industri.',
+  },
+  {
+    icon: 'clipboard',
+    title: 'RAB berbasis volume',
+    text: 'Penawaran disusun dari hasil survei dan Bill of Quantities yang terukur.',
+  },
+];
+---
+
+<div class="stats-strip">
+  <div class="container stats-grid">
+    {
+      items.map((item, index) => (
+        <div class="stat" data-reveal style={`--reveal-delay: ${index * 70}ms`}>
+          <span class="stat-icon"><Icon name={item.icon} size={20} /></span>
+          <div>
+            <strong>{item.title}</strong>
+            <p>{item.text}</p>
+          </div>
+        </div>
+      ))
+    }
+  </div>
+</div>
+
+<style>
+  .stats-strip {
+    position: relative;
+    z-index: 2;
+    background: #fff;
+    border-block: 1px solid var(--c-line);
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .stat {
+    display: flex;
+    gap: 0.8rem;
+    padding: 1.5rem 1.25rem;
+    background: #fff;
+  }
+
+  .stat + .stat {
+    border-left: 1px solid var(--c-line);
+  }
+
+  .stat-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: var(--c-soft);
+    color: var(--c-primary);
+  }
+
+  .stat strong {
+    display: block;
+    margin-bottom: 0.2rem;
+    font-family: var(--font-display);
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--c-ink);
+  }
+
+  .stat p {
+    margin: 0;
+    font-size: 0.78rem;
+    line-height: 1.5;
+    color: var(--c-muted);
+  }
+
+  @media (max-width: 1000px) {
+    .stats-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .stat:nth-child(odd) {
+      border-left: 0;
+    }
+
+    .stat:nth-child(n + 3) {
+      border-top: 1px solid var(--c-line);
+    }
+  }
+
+  @media (max-width: 560px) {
+    .stats-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .stat {
+      padding: 1.15rem 0;
+    }
+
+    .stat + .stat {
+      border-left: 0;
+      border-top: 1px solid var(--c-line);
+    }
+  }
+</style>

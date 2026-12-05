@@ -1,0 +1,9 @@
+---
+import { getEntry } from 'astro:content';
+import ServiceLayout from '../layouts/ServiceLayout.astro';
+
+const service = await getEntry('services', 'mekanikal-plumbing');
+if (!service) throw new Error('Konten layanan mekanikal-plumbing tidak ditemukan');
+---
+
+<ServiceLayout service={service} />

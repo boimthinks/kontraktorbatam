@@ -1,0 +1,75 @@
+---
+import { SITE } from '../config/site';
+
+interface Props {
+  label?: string;
+}
+
+const { label = 'Sumber favorit di Google' } = Astro.props;
+const domain = SITE.url;
+---
+
+<button
+  type="button"
+  class="google-source-btn"
+  data-preferred-source
+  data-domain={domain}
+  title="Tambahkan Kontraktor Batam sebagai sumber favorit di Google"
+>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+  </svg>
+  <span>{label}</span>
+</button>
+
+<script is:inline>
+  document.addEventListener('click', function (event) {
+    var button = event.target.closest('[data-preferred-source]');
+    if (!button) return;
+    var domain = button.getAttribute('data-domain');
+    if (!domain) return;
+    var google = window.google;
+    if (google && google.news && google.news.sourcePreferences) {
+      google.news.sourcePreferences.showDialog({
+        forceReload: true,
+        sourceUrl: domain,
+      });
+      return;
+    }
+    window.open(
+      'https://www.google.com/preferences/source?q=' + encodeURIComponent(domain),
+      '_blank',
+      'noopener'
+    );
+  });
+</script>
+
+<style>
+  .google-source-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.4rem 0.75rem;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: var(--radius-pill);
+    background: transparent;
+    color: rgba(255, 255, 255, 0.66);
+    font-family: var(--font-sans);
+    font-size: 0.72rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: color 0.2s var(--ease), border-color 0.2s var(--ease),
+      background-color 0.2s var(--ease);
+  }
+
+  .google-source-btn:hover {
+    color: #fff;
+    border-color: rgba(255, 255, 255, 0.4);
+    background: rgba(255, 255, 255, 0.06);
+  }
+
+  .google-source-btn svg {
+    width: 13px;
+    height: 13px;
+  }
+</style>

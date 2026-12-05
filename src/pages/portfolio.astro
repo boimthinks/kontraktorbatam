@@ -1,0 +1,170 @@
+---
+import { getCollection } from 'astro:content';
+import PageLayout from '../layouts/PageLayout.astro';
+import PortfolioCard from '../components/PortfolioCard.astro';
+import { SERVICES, SITE } from '../config/site';
+import { webPageSchema, breadcrumbSchema } from '../lib/schema';
+
+const items = (await getCollection('portfolio')).sort(
+  (a, b) => a.data.sortOrder - b.data.sortOrder
+);
+
+const title = 'Portfolio & Lingkup Pekerjaan Kontraktor Terpadu Batam';
+const description =
+  'Ringkasan lingkup pekerjaan kontraktor terpadu di Batam: struktur, perpipaan, HVAC, panel listrik, fire alarm, CCTV, dan ducting.';
+
+const schema = [
+  webPageSchema({
+    name: title,
+    description,
+    url: `${SITE.url}/portfolio`,
+  }),
+  breadcrumbSchema([
+    { name: 'Beranda', url: SITE.url },
+    { name: 'Portfolio', url: `${SITE.url}/portfolio` },
+  ]),
+];
+---
+
+<PageLayout
+  title={title}
+  description={description}
+  eyebrow="Lingkup pekerjaan"
+  lead="Kumpulan ringkasan pekerjaan yang biasa kami tangani di Batam. Setiap proyek disusun setelah survei, jadi volume dan spesifikasi final selalu menyesuaikan kondisi lapangan."
+  breadcrumbs={[{ label: 'Beranda', href: '/' }, { label: 'Portfolio' }]}
+  image="/images/og/kontraktor-batam.jpg"
+  jsonLd={schema}
+>
+  <section class="section">
+    <div class="container">
+      <div class="filter-bar" data-reveal>
+        <button type="button" class="filter-btn is-active" data-filter="all">
+          Semua
+        </button>
+        {
+          SERVICES.map((service) => (
+            <button type="button" class="filter-btn" data-filter={service.slug}>
+              {service.short}
+            </button>
+          ))
+        }
+      </div>
+
+      <p class="filter-note" data-reveal>
+        Tampilan ini menunjukkan jenis lingkup, bukan daftar klien. Nama dan
+        detail proyek tidak dipublikasikan tanpa izin pemilik bangunan.
+      </p>
+
+      <div class="portfolio-grid" data-portfolio-grid>
+        {
+          items.map((item, index) => (
+            <div
+              class="portfolio-item"
+              data-service={item.data.services.join(' ')}
+              data-reveal
+              style={`--reveal-delay: ${(index % 3) * 70}ms`}
+            >
+              <PortfolioCard item={item} />
+            </div>
+          ))
+        }
+      </div>
+
+      <p class="portfolio-empty" data-portfolio-empty hidden>
+        Belum ada lingkup pada filter ini.
+      </p>
+    </div>
+  </section>
+</PageLayout>
+
+<script is:inline>
+  document.addEventListener('click', function (event) {
+    var button = event.target.closest('[data-filter]');
+    if (!button) return;
+    var filter = button.getAttribute('data-filter');
+    var buttons = document.querySelectorAll('[data-filter]');
+    buttons.forEach(function (item) {
+      item.classList.toggle('is-active', item === button);
+    });
+
+    var shown = 0;
+    document.querySelectorAll('.portfolio-item').forEach(function (item) {
+      var services = item.getAttribute('data-service') || '';
+      var match = filter === 'all' || services.split(' ').indexOf(filter) !== -1;
+      item.hidden = !match;
+      if (match) shown += 1;
+    });
+
+    var empty = document.querySelector('[data-portfolio-empty]');
+    if (empty) empty.hidden = shown !== 0;
+  });
+</script>
+
+<style>
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-bottom: 1rem;
+  }
+
+  .filter-btn {
+    padding: 0.5rem 0.9rem;
+    border: 1px solid var(--c-line-strong);
+    border-radius: var(--radius-pill);
+    background: #fff;
+    color: var(--c-ink-soft);
+    font-family: var(--font-display);
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s var(--ease), color 0.2s var(--ease),
+      border-color 0.2s var(--ease);
+  }
+
+  .filter-btn:hover {
+    border-color: var(--c-primary);
+    color: var(--c-primary);
+  }
+
+  .filter-btn.is-active {
+    background: var(--c-primary);
+    border-color: var(--c-primary);
+    color: #fff;
+  }
+
+  .filter-note {
+    max-width: 72ch;
+    margin-bottom: 2rem;
+    font-size: 0.84rem;
+    color: var(--c-muted);
+  }
+
+  .portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.1rem;
+  }
+
+  .portfolio-empty {
+    margin-top: 2rem;
+    text-align: center;
+    color: var(--c-muted);
+  }
+
+  .portfolio-item[hidden] {
+    display: none;
+  }
+
+  @media (max-width: 980px) {
+    .portfolio-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 640px) {
+    .portfolio-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

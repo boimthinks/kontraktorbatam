@@ -1,0 +1,357 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import Icon from '../components/Icon.astro';
+import { SERVICES, SITE } from '../config/site';
+import { webPageSchema, breadcrumbSchema } from '../lib/schema';
+
+const title = 'Kontak Kontraktor Batam: Survei Lokasi & Konsultasi';
+const description =
+  'Hubungi Kontraktor Batam untuk konsultasi teknis, survei lokasi, dan permintaan RAB pekerjaan sipil, MEP, HVAC, elektrikal, security, dan ducting.';
+
+const schema = [
+  webPageSchema({
+    name: title,
+    description,
+    url: `${SITE.url}/kontak`,
+  }),
+  breadcrumbSchema([
+    { name: 'Beranda', url: SITE.url },
+    { name: 'Kontak', url: `${SITE.url}/kontak` },
+  ]),
+];
+
+const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+  SITE.addressLine
+)}`;
+---
+
+<PageLayout
+  title={title}
+  h1="Konsultasi Teknis dan Permintaan Survei di Batam"
+  description={description}
+  eyebrow="Kontak"
+  lead="Ceritakan jenis bangunan, lokasi, dan pekerjaan yang dibutuhkan. Tim teknis akan merespons untuk mengatur survei atau membahas langkah awal."
+  breadcrumbs={[{ label: 'Beranda', href: '/' }, { label: 'Kontak' }]}
+  image="/images/og/kontraktor-batam.jpg"
+  jsonLd={schema}
+  cta={false}
+>
+  <section class="section">
+    <div class="container contact-grid">
+      <div class="contact-info">
+        <div class="contact-card" data-reveal>
+          <span class="contact-icon"><Icon name="pin" size={21} /></span>
+          <div>
+            <h2>Kantor operasional</h2>
+            <p>{SITE.addressLine}</p>
+            <a href={mapsUrl} target="_blank" rel="noopener">
+              Buka di Google Maps
+              <Icon name="arrow" size={14} />
+            </a>
+          </div>
+        </div>
+
+        <div class="contact-card" data-reveal style="--reveal-delay: 70ms">
+          <span class="contact-icon"><Icon name="phone" size={21} /></span>
+          <div>
+            <h2>Telepon dan WhatsApp</h2>
+            <p><a href={SITE.phoneHref}>{SITE.phone}</a></p>
+            <a href={SITE.whatsappHref} target="_blank" rel="noopener">
+              Chat WhatsApp
+              <Icon name="whatsapp" size={14} />
+            </a>
+          </div>
+        </div>
+
+        <div class="contact-card" data-reveal style="--reveal-delay: 140ms">
+          <span class="contact-icon"><Icon name="clock" size={21} /></span>
+          <div>
+            <h2>Jam operasional</h2>
+            <p>{SITE.hours}</p>
+            <p class="contact-muted">
+              Untuk kebutuhan darurat di luar jam kerja, sampaikan saat
+              menghubungi nomor proyek.
+            </p>
+          </div>
+        </div>
+
+        <div class="contact-card" data-reveal style="--reveal-delay: 210ms">
+          <span class="contact-icon"><Icon name="target" size={21} /></span>
+          <div>
+            <h2>Area layanan</h2>
+            <p class="contact-muted">{SITE.areas.join(', ')}</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-form-card" data-reveal>
+        <p class="eyebrow">Form permintaan survei</p>
+        <h2>Mulai dari informasi dasar</h2>
+        <p class="form-intro">
+          Form ini akan menyusun pesan dan membuka WhatsApp. Tidak ada data
+          yang disimpan di server website.
+        </p>
+
+        <form class="contact-form" data-wa-form>
+          <div class="field-row">
+            <label class="field">
+              <span>Nama</span>
+              <input type="text" name="nama" required autocomplete="name" placeholder="Nama Anda" />
+            </label>
+            <label class="field">
+              <span>Perusahaan</span>
+              <input type="text" name="perusahaan" autocomplete="organization" placeholder="Opsional" />
+            </label>
+          </div>
+
+          <div class="field-row">
+            <label class="field">
+              <span>Nomor WhatsApp</span>
+              <input
+                type="tel"
+                name="whatsapp"
+                required
+                autocomplete="tel"
+                inputmode="tel"
+                placeholder="08xxxxxxxxxx"
+              />
+            </label>
+            <label class="field">
+              <span>Jenis bangunan</span>
+              <select name="bangunan" required>
+                <option value="">Pilih jenis</option>
+                <option>Pabrik / kawasan industri</option>
+                <option>Gedung perkantoran</option>
+                <option>Mall / pusat perbelanjaan</option>
+                <option>Apartemen / hunian bertingkat</option>
+                <option>Ruko / toko komersial</option>
+                <option>Hotel / resort / villa</option>
+                <option>Lainnya</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="field-row">
+            <label class="field">
+              <span>Layanan</span>
+              <select name="layanan" required>
+                <option value="">Pilih layanan</option>
+                {SERVICES.map((service) => (
+                  <option>{service.title}</option>
+                ))}
+                <option>Beberapa layanan sekaligus</option>
+                <option>Belum yakin</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Lokasi</span>
+              <input type="text" name="lokasi" required placeholder="Contoh: Batam Center" />
+            </label>
+          </div>
+
+          <label class="field">
+            <span>Kebutuhan pekerjaan</span>
+            <textarea
+              name="pesan"
+              rows="4"
+              required
+              placeholder="Jelaskan kondisi bangunan, pekerjaan yang diinginkan, dan target waktu."
+            ></textarea>
+          </label>
+
+          <button class="btn btn-primary form-submit" type="submit">
+            <Icon name="whatsapp" size={19} />
+            Kirim via WhatsApp
+          </button>
+          <p class="form-note">
+            Dengan mengirim, Anda akan diarahkan ke WhatsApp dengan pesan yang
+            sudah terisi.
+          </p>
+        </form>
+      </div>
+    </div>
+  </section>
+</PageLayout>
+
+<script is:inline>
+  document.addEventListener('submit', function (event) {
+    var form = event.target.closest('[data-wa-form]');
+    if (!form) return;
+    event.preventDefault();
+
+    var data = new FormData(form);
+    var lines = [
+      'Halo Kontraktor Batam, saya ingin konsultasi proyek.',
+      '',
+      'Nama: ' + (data.get('nama') || '-'),
+      'Perusahaan: ' + (data.get('perusahaan') || '-'),
+      'WhatsApp: ' + (data.get('whatsapp') || '-'),
+      'Jenis bangunan: ' + (data.get('bangunan') || '-'),
+      'Layanan: ' + (data.get('layanan') || '-'),
+      'Lokasi: ' + (data.get('lokasi') || '-'),
+      '',
+      'Kebutuhan:',
+      data.get('pesan') || '-',
+    ];
+
+    var url =
+      'https://wa.me/6281373703639?text=' + encodeURIComponent(lines.join('\n'));
+    window.open(url, '_blank', 'noopener');
+  });
+</script>
+
+<style>
+  .contact-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+    gap: clamp(1.5rem, 4vw, 3.5rem);
+    align-items: start;
+  }
+
+  .contact-info {
+    display: grid;
+    gap: 0.8rem;
+  }
+
+  .contact-card {
+    display: flex;
+    gap: 0.9rem;
+    padding: 1.2rem;
+    border: 1px solid var(--c-line);
+    border-radius: var(--radius-sm);
+    background: #fff;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .contact-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: var(--c-soft);
+    color: var(--c-primary);
+  }
+
+  .contact-card h2 {
+    margin-bottom: 0.3rem;
+    font-size: 0.95rem;
+  }
+
+  .contact-card p {
+    margin: 0 0 0.45rem;
+    font-size: 0.87rem;
+    line-height: 1.65;
+    color: var(--c-ink-soft);
+  }
+
+  .contact-card a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+
+  .contact-muted {
+    color: var(--c-muted) !important;
+    font-size: 0.8rem !important;
+  }
+
+  .contact-form-card {
+    padding: clamp(1.4rem, 3vw, 2.2rem);
+    border: 1px solid var(--c-line);
+    border-radius: var(--radius);
+    background: #fff;
+    box-shadow: var(--shadow-md);
+  }
+
+  .contact-form-card h2 {
+    margin-bottom: 0.5rem;
+    font-size: clamp(1.4rem, 2.5vw, 1.8rem);
+  }
+
+  .form-intro {
+    margin-bottom: 1.5rem;
+    font-size: 0.86rem;
+    color: var(--c-muted);
+  }
+
+  .contact-form {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .field-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.9rem;
+  }
+
+  .field {
+    display: grid;
+    gap: 0.35rem;
+  }
+
+  .field > span {
+    font-family: var(--font-display);
+    font-size: 0.78rem;
+    font-weight: 650;
+    color: var(--c-ink);
+  }
+
+  .field input,
+  .field select,
+  .field textarea {
+    width: 100%;
+    padding: 0.7rem 0.8rem;
+    border: 1px solid var(--c-line-strong);
+    border-radius: var(--radius-xs);
+    background: var(--c-bg);
+    color: var(--c-ink);
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+    line-height: 1.5;
+    transition: border-color 0.2s var(--ease), background-color 0.2s var(--ease);
+  }
+
+  .field input:focus,
+  .field select:focus,
+  .field textarea:focus {
+    outline: none;
+    border-color: var(--c-primary);
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+  }
+
+  .field textarea {
+    resize: vertical;
+    min-height: 110px;
+  }
+
+  .form-submit {
+    width: 100%;
+    margin-top: 0.3rem;
+  }
+
+  .form-note {
+    margin: 0;
+    text-align: center;
+    font-size: 0.72rem;
+    color: var(--c-muted-2);
+  }
+
+  @media (max-width: 900px) {
+    .contact-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .field-row {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

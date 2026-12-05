@@ -1,0 +1,775 @@
+---
+import { SITE } from '../config/site';
+import Icon from './Icon.astro';
+
+const chips = [
+  'Sipil & struktur',
+  'Mekanikal & plumbing',
+  'HVAC & tata udara',
+  'Elektrikal & panel',
+  'Security & fire alarm',
+  'Fabrikasi ducting',
+];
+---
+
+<section class="hero" data-hero>
+  <div class="hero-sticky">
+    <div class="hero-canvas" data-hero-canvas aria-hidden="true">
+      <svg class="hero-fallback" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="hero-line" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#1d4ed8" stop-opacity="0.55" />
+            <stop offset="1" stop-color="#38bdf8" stop-opacity="0.25" />
+          </linearGradient>
+        </defs>
+        <g stroke="url(#hero-line)" stroke-width="1.4" fill="none">
+          <path d="M160 520h480M200 520V300l80-46v266M280 520V240l120 70v210M400 520V310l110 62v148M510 520V372l70 40v108" />
+          <path d="M200 300h80M280 240h120M400 310h110M510 372h70M200 360h80M280 320h120M400 380h110M510 420h70" />
+          <path d="M600 520V170M560 170h120M600 170l80-34M680 136v54M680 190v40" />
+          <circle cx="680" cy="234" r="8" />
+        </g>
+      </svg>
+    </div>
+    <div class="hero-overlay" aria-hidden="true"></div>
+
+    <div class="container hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow">Kontraktor terpadu Batam</p>
+        <h1>Kontraktor Sipil, Konstruksi &amp; MEP Terpadu di Batam</h1>
+        <p class="hero-lead">
+          Satu pintu koordinasi untuk pekerjaan sipil, mekanikal, plumbing, HVAC,
+          elektrikal, security system, dan fabrikasi ducting. Cocok untuk pabrik,
+          gedung, mall, ruko, apartemen, dan properti hospitality di Batam.
+        </p>
+        <div class="btn-row hero-actions">
+          <a class="btn btn-primary" href={SITE.whatsappHref} target="_blank" rel="noopener">
+            <Icon name="whatsapp" size={19} />
+            Konsultasi Teknis &amp; Survei
+          </a>
+          <a class="btn btn-ghost" href="#layanan">
+            Lihat Layanan
+            <Icon name="arrow" size={17} />
+          </a>
+        </div>
+        <ul class="hero-badges">
+          <li><Icon name="check" size={15} /> Satu pintu tanggung jawab</li>
+          <li><Icon name="check" size={15} /> Standar K3 kawasan industri</li>
+          <li><Icon name="check" size={15} /> RAB berbasis volume kerja</li>
+        </ul>
+      </div>
+
+      <aside class="hero-panel" aria-label="Cakupan divisi terpadu">
+        <p class="hero-panel-title">Enam divisi, satu koordinasi</p>
+        <ul class="hero-panel-list">
+          {chips.map((chip) => (
+            <li><Icon name="check" size={15} /> {chip}</li>
+          ))}
+        </ul>
+        <div class="hero-panel-foot">
+          <span class="hero-panel-pulse" aria-hidden="true"></span>
+          <span>Jadwal antar-divisi disusun berurutan</span>
+        </div>
+      </aside>
+    </div>
+
+    <div class="hero-scroll" aria-hidden="true">
+      <span>Gulir</span>
+      <span class="hero-scroll-line"></span>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    height: 150vh;
+    min-height: 820px;
+    background: var(--c-bg);
+  }
+
+  .hero-sticky {
+    position: sticky;
+    top: 0;
+    display: flex;
+    align-items: center;
+    height: 100svh;
+    min-height: 660px;
+    overflow: hidden;
+  }
+
+  .hero-canvas {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+
+  .hero-canvas :global(canvas) {
+    position: absolute;
+    inset: 0;
+    width: 100% !important;
+    height: 100% !important;
+    opacity: 0;
+    transition: opacity 0.9s var(--ease);
+  }
+
+  .hero-canvas :global(canvas.is-ready) {
+    opacity: 1;
+  }
+
+  .hero-fallback {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0.5;
+  }
+
+  .hero-canvas:has(canvas.is-ready) .hero-fallback {
+    opacity: 0;
+    transition: opacity 0.9s var(--ease);
+  }
+
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(
+      90deg,
+      var(--c-bg) 0%,
+      rgba(246, 248, 252, 0.94) 34%,
+      rgba(246, 248, 252, 0.55) 56%,
+      rgba(246, 248, 252, 0.08) 78%,
+      transparent 100%
+    );
+    pointer-events: none;
+  }
+
+  .hero-inner {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.72fr);
+    gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: center;
+    padding-block: clamp(2rem, 5vh, 4rem);
+  }
+
+  .hero-copy {
+    max-width: 640px;
+  }
+
+  h1 {
+    margin-bottom: 1.15rem;
+    font-size: clamp(2.15rem, 5.2vw, 3.9rem);
+    line-height: 1.06;
+    letter-spacing: -0.035em;
+  }
+
+  .hero-lead {
+    max-width: 58ch;
+    margin-bottom: 1.7rem;
+    font-size: clamp(1rem, 1.5vw, 1.13rem);
+    line-height: 1.72;
+    color: var(--c-muted);
+  }
+
+  .hero-actions {
+    margin-bottom: 1.8rem;
+  }
+
+  .hero-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem 1.15rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .hero-badges li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin: 0;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--c-ink-soft);
+  }
+
+  .hero-badges :global(svg) {
+    color: var(--c-primary);
+    flex-shrink: 0;
+  }
+
+  .hero-panel {
+    position: relative;
+    padding: 1.5rem;
+    border: 1px solid rgba(29, 78, 216, 0.16);
+    border-radius: var(--radius);
+    background: rgba(255, 255, 255, 0.78);
+    box-shadow: 0 24px 60px rgba(11, 27, 58, 0.1);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  .hero-panel::before {
+    content: '';
+    position: absolute;
+    inset: 0 auto auto 0;
+    width: 100%;
+    height: 3px;
+    border-radius: var(--radius) var(--radius) 0 0;
+    background: linear-gradient(90deg, var(--c-primary), var(--c-sky));
+  }
+
+  .hero-panel-title {
+    margin: 0 0 1rem;
+    font-family: var(--font-display);
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--c-muted);
+  }
+
+  .hero-panel-list {
+    display: grid;
+    gap: 0.55rem;
+    margin: 0 0 1.2rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  .hero-panel-list li {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 0.88rem;
+    font-weight: 550;
+    color: var(--c-ink);
+  }
+
+  .hero-panel-list :global(svg) {
+    flex-shrink: 0;
+    color: var(--c-primary);
+  }
+
+  .hero-panel-foot {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--c-line);
+    font-size: 0.74rem;
+    line-height: 1.45;
+    color: var(--c-muted);
+  }
+
+  .hero-panel-pulse {
+    position: relative;
+    flex-shrink: 0;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--c-success);
+  }
+
+  .hero-panel-pulse::after {
+    content: '';
+    position: absolute;
+    inset: -4px;
+    border-radius: 50%;
+    border: 1px solid var(--c-success);
+    opacity: 0.4;
+    animation: pulse 2.4s var(--ease) infinite;
+  }
+
+  @keyframes pulse {
+    0% {
+      transform: scale(0.6);
+      opacity: 0.5;
+    }
+    70% {
+      transform: scale(1.4);
+      opacity: 0;
+    }
+    100% {
+      opacity: 0;
+    }
+  }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 1.6rem;
+    left: 50%;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    transform: translateX(-50%);
+    font-size: 0.64rem;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--c-muted-2);
+  }
+
+  .hero-scroll-line {
+    width: 1px;
+    height: 42px;
+    background: linear-gradient(180deg, var(--c-primary), transparent);
+    animation: scrollLine 2.2s var(--ease) infinite;
+    transform-origin: top;
+  }
+
+  @keyframes scrollLine {
+    0% {
+      transform: scaleY(0);
+      opacity: 0;
+    }
+    35% {
+      transform: scaleY(1);
+      opacity: 1;
+    }
+    100% {
+      transform: scaleY(1);
+      opacity: 0;
+    }
+  }
+
+  @media (max-width: 960px) {
+    .hero {
+      height: 140vh;
+      min-height: 820px;
+    }
+
+    .hero-inner {
+      grid-template-columns: 1fr;
+    }
+
+    .hero-overlay {
+      background: linear-gradient(
+        180deg,
+        rgba(246, 248, 252, 0.95) 0%,
+        rgba(246, 248, 252, 0.82) 55%,
+        rgba(246, 248, 252, 0.55) 100%
+      );
+    }
+
+    .hero-panel {
+      max-width: 460px;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .hero {
+      height: 135vh;
+      min-height: 760px;
+    }
+
+    .hero-sticky {
+      align-items: flex-start;
+      padding-top: 2.2rem;
+    }
+
+    .hero-panel {
+      display: none;
+    }
+
+    .hero-scroll {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  import type { LineSegments, Material } from 'three';
+
+  const reduceMotion = window.matchMedia(
+    '(prefers-reduced-motion: reduce)'
+  ).matches;
+  const smallScreen = window.matchMedia('(max-width: 767px)').matches;
+
+  type NetworkInformation = {
+    saveData?: boolean;
+    effectiveType?: string;
+  };
+
+  const connection = (
+    navigator as Navigator & { connection?: NetworkInformation }
+  ).connection;
+  const saveData = connection?.saveData === true;
+  // Jaringan 2G/3G dan mode hemat data: cukup pakai SVG fallback. Memuat
+  // three.js 180 KiB di kondisi ini hanya menambah beban tanpa manfaat visual.
+  const slowNetwork = /(^|-)2g$/.test(connection?.effectiveType ?? '');
+
+  let cleanup: (() => void) | null = null;
+  let idleHandle: number | null = null;
+
+  async function initHero() {
+    if (reduceMotion) return;
+    const hero = document.querySelector<HTMLElement>('[data-hero]');
+    const host = document.querySelector<HTMLElement>('[data-hero-canvas]');
+    if (!hero || !host || host.dataset.ready === 'true') return;
+    // Layar kecil memakai SVG blueprint statis: lebih ringan dan tidak
+    // memuat three.js sama sekali.
+    if (smallScreen || saveData || slowNetwork) return;
+    host.dataset.ready = 'true';
+
+    const THREE = await import('three');
+
+    const width = host!.clientWidth;
+    const height = host!.clientHeight;
+
+    const renderer = new THREE.WebGLRenderer({
+      alpha: true,
+      antialias: true,
+      powerPreference: 'high-performance',
+    });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.7));
+    renderer.setSize(width, height, false);
+    renderer.setClearColor(0x000000, 0);
+    host.appendChild(renderer.domElement);
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 100);
+    camera.position.set(7.8, 4.9, 10.2);
+    camera.lookAt(0, 2.1, 0);
+
+    const lineMaterial = new THREE.LineBasicMaterial({
+      color: 0x2563eb,
+      transparent: true,
+      opacity: 0.52,
+    });
+    const accentMaterial = new THREE.LineBasicMaterial({
+      color: 0x38bdf8,
+      transparent: true,
+      opacity: 0.82,
+    });
+
+    const building = new THREE.Group();
+    building.position.x = 1.2;
+    scene.add(building);
+
+    const floors = 9;
+    const floorW = 4.4;
+    const floorD = 3.4;
+    const floorH = 0.58;
+    const floorGeometry = new THREE.EdgesGeometry(
+      new THREE.BoxGeometry(floorW, floorH * 0.9, floorD)
+    );
+
+    const floorLines: { line: LineSegments; baseY: number; startY: number }[] = [];
+
+    for (let i = 0; i < floors; i += 1) {
+      const line = new THREE.LineSegments(
+        floorGeometry,
+        i === floors - 1 ? accentMaterial : lineMaterial
+      );
+      const baseY = i * floorH + floorH / 2;
+      line.position.y = baseY;
+      line.userData.baseY = baseY;
+      line.userData.startY = -7 - i * 0.5;
+      line.position.y = line.userData.startY as number;
+      building.add(line);
+      floorLines.push({
+        line,
+        baseY,
+        startY: line.userData.startY as number,
+      });
+    }
+
+    const columnGeometry = new THREE.EdgesGeometry(
+      new THREE.BoxGeometry(0.14, floors * floorH, 0.14)
+    );
+    const columnPositions: [number, number][] = [
+      [-floorW / 2 + 0.2, -floorD / 2 + 0.2],
+      [floorW / 2 - 0.2, -floorD / 2 + 0.2],
+      [-floorW / 2 + 0.2, floorD / 2 - 0.2],
+      [floorW / 2 - 0.2, floorD / 2 - 0.2],
+    ];
+    const columns = new THREE.Group();
+    columnPositions.forEach(([x, z]) => {
+      const column = new THREE.LineSegments(columnGeometry, accentMaterial);
+      column.position.set(x, (floors * floorH) / 2, z);
+      columns.add(column);
+    });
+    columns.scale.y = 0.2;
+    building.add(columns);
+
+    const crane = new THREE.Group();
+    crane.position.set(4.4, 0, -1.6);
+    const craneMaterial = new THREE.LineBasicMaterial({
+      color: 0x60a5fa,
+      transparent: true,
+      opacity: 0.66,
+    });
+    const mast = new THREE.LineSegments(
+      new THREE.EdgesGeometry(new THREE.BoxGeometry(0.16, 7, 0.16)),
+      craneMaterial
+    );
+    mast.position.y = 3.5;
+    crane.add(mast);
+
+    const jib = new THREE.LineSegments(
+      new THREE.EdgesGeometry(new THREE.BoxGeometry(5.6, 0.12, 0.12)),
+      craneMaterial
+    );
+    jib.position.set(2.5, 6.9, 0);
+    crane.add(jib);
+
+    const counterJib = new THREE.LineSegments(
+      new THREE.EdgesGeometry(new THREE.BoxGeometry(1.5, 0.12, 0.12)),
+      craneMaterial
+    );
+    counterJib.position.set(-1, 6.9, 0);
+    crane.add(counterJib);
+
+    const cableGeometry = new THREE.BufferGeometry().setFromPoints([
+      new THREE.Vector3(4.7, 6.9, 0),
+      new THREE.Vector3(4.7, 3.4, 0),
+    ]);
+    const cable = new THREE.Line(cableGeometry, craneMaterial);
+    crane.add(cable);
+    const hook = new THREE.LineSegments(
+      new THREE.EdgesGeometry(new THREE.BoxGeometry(0.32, 0.32, 0.32)),
+      craneMaterial
+    );
+    hook.position.set(4.7, 3.24, 0);
+    crane.add(hook);
+
+    building.add(crane);
+
+    const grid = new THREE.GridHelper(40, 40, 0x1d4ed8, 0x1e3a8a);
+    const gridMaterial = grid.material as Material;
+    gridMaterial.transparent = true;
+    gridMaterial.opacity = 0.16;
+    grid.position.y = -0.02;
+    scene.add(grid);
+
+    const boundary = new THREE.Line(
+      new THREE.BufferGeometry().setFromPoints([
+        new THREE.Vector3(-9, 0.01, -8),
+        new THREE.Vector3(9, 0.01, -8),
+        new THREE.Vector3(9, 0.01, 8),
+        new THREE.Vector3(-9, 0.01, 8),
+        new THREE.Vector3(-9, 0.01, -8),
+      ]),
+      new THREE.LineBasicMaterial({
+        color: 0x38bdf8,
+        transparent: true,
+        opacity: 0.28,
+      })
+    );
+    scene.add(boundary);
+
+    const particleCount = window.innerWidth < 700 ? 50 : 110;
+    const particlePositions = new Float32Array(particleCount * 3);
+    for (let i = 0; i < particleCount; i += 1) {
+      particlePositions[i * 3] = (Math.random() - 0.5) * 24;
+      particlePositions[i * 3 + 1] = Math.random() * 12;
+      particlePositions[i * 3 + 2] = (Math.random() - 0.5) * 20;
+    }
+    const particlesGeometry = new THREE.BufferGeometry();
+    particlesGeometry.setAttribute(
+      'position',
+      new THREE.BufferAttribute(particlePositions, 3)
+    );
+    const particles = new THREE.Points(
+      particlesGeometry,
+      new THREE.PointsMaterial({
+        color: 0x60a5fa,
+        size: 0.045,
+        transparent: true,
+        opacity: 0.55,
+        sizeAttenuation: true,
+      })
+    );
+    scene.add(particles);
+
+    const mouse = { x: 0, y: 0 };
+    const smoothMouse = { x: 0, y: 0 };
+    let smoothProgress = 0;
+    let visible = true;
+    let frame = 0;
+    let heroTop = 0;
+    let heroHeight = hero!.offsetHeight;
+
+    // Posisi hero diukur hanya saat init dan resize. Membaca
+    // getBoundingClientRect() di setiap frame memaksa layout reflow.
+    function measureHero() {
+      heroTop = hero!.getBoundingClientRect().top + window.scrollY;
+      heroHeight = hero!.offsetHeight;
+    }
+    measureHero();
+
+    function onPointerMove(event: PointerEvent) {
+      mouse.x = (event.clientX / window.innerWidth - 0.5) * 2;
+      mouse.y = (event.clientY / window.innerHeight - 0.5) * 2;
+    }
+
+    function onResize() {
+      const w = host!.clientWidth;
+      const h = host!.clientHeight;
+      if (w === 0 || h === 0) return;
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h, false);
+      measureHero();
+    }
+
+    const resizeObserver = new ResizeObserver(onResize);
+    resizeObserver.observe(host);
+
+    const visibilityObserver = new IntersectionObserver(
+      (entries) => {
+        visible = entries[0]?.isIntersecting ?? true;
+        if (visible) startLoop();
+      },
+      { threshold: 0 }
+    );
+    visibilityObserver.observe(hero);
+
+    function onVisibilityChange() {
+      if (!document.hidden) startLoop();
+    }
+    document.addEventListener('visibilitychange', onVisibilityChange);
+
+    window.addEventListener('pointermove', onPointerMove, { passive: true });
+
+    const easeOut = (t: number) => 1 - Math.pow(1 - t, 3);
+    const clamp = (v: number, min = 0, max = 1) =>
+      Math.min(max, Math.max(min, v));
+
+    const clock = new THREE.Clock(false);
+    clock.start();
+    let running = false;
+
+    function startLoop() {
+      if (running) return;
+      running = true;
+      frame = requestAnimationFrame(animate);
+    }
+
+    function animate() {
+      // Loop berhenti sendiri saat hero di luar viewport atau tab tidak aktif,
+      // lalu dinyalakan lagi oleh IntersectionObserver/visibilitychange.
+      if (!visible || document.hidden) {
+        running = false;
+        return;
+      }
+      frame = requestAnimationFrame(animate);
+
+      const elapsed = clock.getElapsedTime();
+      const scrollable = Math.max(1, heroHeight - window.innerHeight);
+      const targetProgress = clamp((window.scrollY - heroTop) / scrollable);
+      smoothProgress += (targetProgress - smoothProgress) * 0.08;
+
+      smoothMouse.x += (mouse.x - smoothMouse.x) * 0.045;
+      smoothMouse.y += (mouse.y - smoothMouse.y) * 0.045;
+
+      const visibleFloors = 3.2 + smoothProgress * (floors + 1);
+      floorLines.forEach(({ line, baseY, startY }, index) => {
+        const local = easeOut(clamp((visibleFloors - index) / 2.2));
+        line.position.y = startY + (baseY - startY) * local;
+      });
+
+      columns.scale.y = 0.2 + smoothProgress * 0.8;
+      building.rotation.y = -0.28 + smoothProgress * 0.62;
+      crane.rotation.y = -0.5 + smoothProgress * 1.1;
+      particles.rotation.y = elapsed * 0.02 + smoothProgress * 0.2;
+
+      camera.position.x = 7.8 + smoothMouse.x * 0.55;
+      camera.position.y = 4.9 - smoothMouse.y * 0.35 + smoothProgress * 1.6;
+      camera.position.z = 10.2 - smoothProgress * 1.2;
+      camera.lookAt(0, 2.1 + smoothProgress * 0.5, 0);
+
+      renderer.render(scene, camera);
+      if (!renderer.domElement.classList.contains('is-ready')) {
+        renderer.domElement.classList.add('is-ready');
+      }
+    }
+
+    startLoop();
+
+    cleanup = () => {
+      cancelAnimationFrame(frame);
+      running = false;
+      window.removeEventListener('pointermove', onPointerMove);
+      document.removeEventListener('visibilitychange', onVisibilityChange);
+      resizeObserver.disconnect();
+      visibilityObserver.disconnect();
+      scene.traverse((object) => {
+        const geometry = (object as { geometry?: { dispose: () => void } })
+          .geometry;
+        geometry?.dispose();
+      });
+      lineMaterial.dispose();
+      accentMaterial.dispose();
+      craneMaterial.dispose();
+      gridMaterial.dispose();
+      renderer.dispose();
+      renderer.domElement.remove();
+      host.dataset.ready = 'false';
+    };
+  }
+
+  function bootNow() {
+    cleanup?.();
+    cleanup = null;
+    initHero();
+  }
+
+  type IdleWindow = Window & {
+    requestIdleCallback?: (
+      callback: () => void,
+      options?: { timeout: number }
+    ) => number;
+    cancelIdleCallback?: (handle: number) => void;
+  };
+  const idleWindow = window as IdleWindow;
+
+  function scheduleIdle(callback: () => void) {
+    if (typeof idleWindow.requestIdleCallback === 'function') {
+      return idleWindow.requestIdleCallback(callback, { timeout: 2000 });
+    }
+    return window.setTimeout(callback, 1200);
+  }
+
+  function cancelIdle(handle: number) {
+    if (typeof idleWindow.cancelIdleCallback === 'function') {
+      idleWindow.cancelIdleCallback(handle);
+    } else {
+      window.clearTimeout(handle);
+    }
+  }
+
+  // three.js baru dimuat setelah halaman tampil (idle), supaya tidak berebut
+  // bandwidth dan main thread dengan LCP.
+  function boot() {
+    if (idleHandle !== null) return;
+    idleHandle = scheduleIdle(() => {
+      idleHandle = null;
+      bootNow();
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', boot, { once: true });
+  } else {
+    boot();
+  }
+
+  document.addEventListener('astro:page-load', boot);
+  document.addEventListener('astro:before-swap', () => {
+    if (idleHandle !== null) {
+      cancelIdle(idleHandle);
+      idleHandle = null;
+    }
+    cleanup?.();
+    cleanup = null;
+  });
+</script>

@@ -1,0 +1,58 @@
+# ==============================================================================
+# .htaccess Astro Static Site - kontraktorbatam.web.id
+# Disimpan di public/ agar ikut ter-build ke dist/ dan terbawa setiap deploy.
+# ==============================================================================
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # A. Paksa HTTPS sengaja TIDAK diaktifkan di sini.
+  #    Proxy DomaiNesia melakukan revalidate cache ke origin lewat HTTP;
+  #    redirect 301 di origin membuat cache menyajikan 301 berulang di root.
+  #    HTTPS sudah dipaksa oleh HSTS (Strict-Transport-Security preload).
+
+  # B. Standarisasi non-www
+  RewriteCond %{HTTP_HOST} ^www\.kontraktorbatam\.web\.id$ [NC]
+  RewriteRule ^(.*)$ https://kontraktorbatam.web.id/$1 [R=301,L]
+
+  # C. Trailing slash untuk halaman, kecuali berkas fisik
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_URI} !\.[a-zA-Z0-9]{1,5}$
+  RewriteCond %{REQUEST_URI} !(.*)/$
+  RewriteRule ^(.*)$ https://kontraktorbatam.web.id/$1/ [R=301,L]
+</IfModule>
+
+# Kompresi teks
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/plain text/html text/xml text/css text/javascript
+  AddOutputFilterByType DEFLATE application/xml application/xhtml+xml application/rss+xml
+  AddOutputFilterByType DEFLATE application/javascript application/x-javascript application/json
+  AddOutputFilterByType DEFLATE image/svg+xml
+</IfModule>
+
+# Cache aset statis
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/webp "access plus 1 year"
+  ExpiresByType image/png "access plus 1 year"
+  ExpiresByType image/jpeg "access plus 1 year"
+  ExpiresByType image/svg+xml "access plus 1 year"
+  ExpiresByType image/x-icon "access plus 1 year"
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresByType application/font-woff2 "access plus 1 year"
+  ExpiresByType text/html "access plus 0 seconds"
+  ExpiresByType application/xml "access plus 1 hour"
+</IfModule>
+
+# Header keamanan
+<IfModule mod_headers.c>
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# Halaman 404 kustom
+ErrorDocument 404 /404.html

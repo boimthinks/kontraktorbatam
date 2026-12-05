@@ -1,0 +1,648 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import { SECTORS, SITE } from '../config/site';
+import BaseLayout from './BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import SectorCard from '../components/SectorCard.astro';
+import PortfolioCard from '../components/PortfolioCard.astro';
+import FAQ from '../components/FAQ.astro';
+import ProcessTimeline from '../components/ProcessTimeline.astro';
+import CTASection from '../components/CTASection.astro';
+import Icon from '../components/Icon.astro';
+import { serviceBySlug } from '../lib/links';
+import { serviceSchema, breadcrumbSchema, faqSchema } from '../lib/schema';
+
+interface Props {
+  service: CollectionEntry<'services'>;
+}
+
+const { service } = Astro.props;
+const { data } = service;
+const serviceUrl = `${SITE.url}/${service.id}`;
+
+const portfolio = (await getCollection('portfolio'))
+  .filter((item) => item.data.services.includes(service.id))
+  .sort((a, b) => a.data.sortOrder - b.data.sortOrder);
+
+const related = data.related
+  .map((slug) => serviceBySlug(slug))
+  .filter(Boolean)
+  .map((item) => item!);
+
+const crumbs = [
+  { label: 'Beranda', href: '/' },
+  { label: 'Layanan' },
+  { label: data.title },
+];
+
+const schema = [
+  serviceSchema({
+    name: data.h1,
+    description: data.description,
+    url: serviceUrl,
+  }),
+  breadcrumbSchema([
+    { name: 'Beranda', url: SITE.url },
+    { name: 'Layanan', url: `${SITE.url}/#layanan` },
+    { name: data.title, url: serviceUrl },
+  ]),
+  ...(data.faq.length > 0 ? [faqSchema(data.faq)] : []),
+];
+---
+
+<BaseLayout
+  title={data.title}
+  description={data.description}
+  keywords={data.keywords}
+  image={data.heroImage}
+  jsonLd={schema}
+>
+  <section class="service-hero">
+    <div class="service-hero-grid-bg" aria-hidden="true"></div>
+    <div class="container">
+      <Breadcrumbs items={crumbs} />
+      <div class="service-hero-grid">
+        <div class="service-hero-copy">
+          <p class="eyebrow">Layanan kontraktor</p>
+          <h1>{data.h1}</h1>
+          <p class="lead">{data.intro.lead}</p>
+          <div class="btn-row">
+            <a class="btn btn-primary" href={SITE.whatsappHref} target="_blank" rel="noopener">
+              <Icon name="whatsapp" size={19} />
+              Konsultasi Teknis &amp; Survei
+            </a>
+            <a class="btn btn-ghost" href="#lingkup">
+              Lihat Lingkup Kerja
+              <Icon name="arrow" size={17} />
+            </a>
+          </div>
+          <ul class="hero-meta">
+            <li><Icon name="pin" size={16} /> Survei lokasi seluruh Batam</li>
+            <li><Icon name="clipboard" size={16} /> RAB berbasis volume</li>
+            <li><Icon name="shield" size={16} /> Siap standar K3</li>
+          </ul>
+        </div>
+
+        <figure class="service-hero-media" data-reveal>
+          <img
+            src={data.heroImage}
+            alt={data.heroAlt}
+            width="800"
+            height="597"
+            loading="eager"
+            fetchpriority="high"
+            decoding="async"
+          />
+          <figcaption>
+            <span class="media-badge">6 divisi</span>
+            <span>Koordinasi teknis dalam satu pintu</span>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section intro">
+    <div class="container intro-grid">
+      <div class="intro-sticky" data-reveal>
+        <p class="eyebrow">Konteks lapangan</p>
+        <h2 class="section-title">Masalah teknis yang paling sering muncul</h2>
+        <p class="lead">
+          Pekerjaan di Batam punya tekanan tambahan: udara pesisir yang korosif,
+          kelembapan tinggi, dan operasional bangunan yang tidak selalu bisa
+          berhenti. Pendekatan kami dimulai dari membaca kondisi itu.
+        </p>
+      </div>
+
+      <div class="intro-body">
+        <div class="intro-paragraphs" data-reveal>
+          {data.intro.body.map((paragraph) => <p>{paragraph}</p>)}
+        </div>
+
+        <div class="pain-grid">
+          {
+            data.painPoints.map((point, index) => (
+              <article
+                class="pain-card"
+                data-reveal
+                style={`--reveal-delay: ${index * 70}ms`}
+              >
+                <span class="pain-icon"><Icon name="target" size={19} /></span>
+                <h3>{point.title}</h3>
+                <p>{point.body}</p>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--surface" id="lingkup">
+    <div class="container">
+      <div class="section-head section-head--center" data-reveal>
+        <p class="eyebrow">Lingkup pekerjaan</p>
+        <h2 class="section-title">Sub-layanan dan standar teknis yang kami kerjakan</h2>
+        <p class="lead">
+          Setiap kelompok pekerjaan disusun dengan material dan metode yang
+          sesuai skala komersial maupun industri, bukan pendekatan seragam untuk
+          semua bangunan.
+        </p>
+      </div>
+
+      <div class="scope-grid">
+        {
+          data.scope.map((group, index) => (
+            <article
+              class="scope-group"
+              data-reveal
+              style={`--reveal-delay: ${index * 70}ms`}
+            >
+              <h3>{group.heading}</h3>
+              <p>{group.body}</p>
+              <ul class="spec-list">
+                {group.items.map((item) => (
+                  <li>
+                    <span class="spec-name">{item.name}</span>
+                    <span class="spec-detail">{item.spec}</span>
+                  </li>
+                ))}
+              </ul>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section compliance">
+    <div class="compliance-grid-bg" aria-hidden="true"></div>
+    <div class="container compliance-grid">
+      <div class="compliance-copy" data-reveal>
+        <p class="eyebrow">Mutu &amp; keselamatan</p>
+        <h2 class="section-title">Standar kerja, material, dan K3 yang bisa diaudit</h2>
+        <p class="lead">{data.compliance.intro}</p>
+      </div>
+
+      <div class="compliance-list">
+        {
+          data.compliance.points.map((point, index) => (
+            <article
+              class="compliance-item"
+              data-reveal
+              style={`--reveal-delay: ${index * 70}ms`}
+            >
+              <span class="compliance-icon"><Icon name="check" size={17} /></span>
+              <div>
+                <h3>{point.title}</h3>
+                <p>{point.body}</p>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section sectors">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <p class="eyebrow">Penerapan per sektor</p>
+        <h2 class="section-title">Bagaimana layanan ini dipakai pada tiap jenis properti</h2>
+        <p class="lead">
+          Kebutuhan pabrik, mall, dan ruko tidak sama. Pilih sektor yang paling
+          dekat dengan bangunan Anda untuk melihat kombinasi pekerjaan yang
+          biasanya dibutuhkan.
+        </p>
+      </div>
+
+      <div class="grid grid-3">
+        {
+          SECTORS.map((sector, index) => (
+            <div data-reveal style={`--reveal-delay: ${index * 60}ms`}>
+              <SectorCard
+                slug={sector.slug}
+                title={sector.title}
+                desc={sector.desc}
+                icon={sector.icon}
+                image={`/images/sektor/${sector.slug}.webp`}
+                imageAlt={`${sector.title} di Batam`}
+              />
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <ProcessTimeline />
+
+  {
+    portfolio.length > 0 && (
+      <section class="section section--surface">
+        <div class="container">
+          <div class="section-head" data-reveal>
+            <p class="eyebrow">Lingkup terkait</p>
+            <h2 class="section-title">Contoh pekerjaan pada divisi ini</h2>
+            <p class="lead">
+              Ringkasan lingkup yang biasa kami tangani. Detail volume, material,
+              dan jadwal selalu disesuaikan setelah survei lokasi.
+            </p>
+          </div>
+          <div class="portfolio-row">
+            {portfolio.map((item, index) => (
+              <div data-reveal style={`--reveal-delay: ${index * 70}ms`}>
+                <PortfolioCard item={item} />
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    data.faq.length > 0 && (
+      <FAQ
+        items={data.faq}
+        heading={`Pertanyaan teknis seputar ${data.title.toLowerCase()}`}
+        intro="Jawaban singkat untuk hal yang paling sering ditanyakan tim purchasing dan facility manager sebelum meminta penawaran."
+      />
+    )
+  }
+
+  <section class="section related">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <p class="eyebrow">Sinergi divisi</p>
+        <h2 class="section-title">Layanan yang sering dikerjakan bersamaan</h2>
+        <p class="lead">
+          Pekerjaan lintas disiplin lebih rapi bila jadwal dan titik sambungnya
+          direncanakan sejak awal, bukan disusun terpisah per vendor.
+        </p>
+      </div>
+
+      <div class="grid grid-3">
+        {
+          related.map((item, index) => (
+            <div data-reveal style={`--reveal-delay: ${index * 70}ms`}>
+              <ServiceCard
+                slug={item.slug}
+                title={item.title}
+                desc={item.desc}
+                icon={item.icon}
+              />
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <CTASection
+    title={`Siap membahas pekerjaan ${data.title.toLowerCase()} di lokasi Anda?`}
+    text="Kirimkan jenis bangunan, lokasi, dan perkiraan waktu pelaksanaan. Kami akan mengatur survei dan menyusun rekomendasi teknis awal."
+  />
+</BaseLayout>
+
+<style>
+  .service-hero {
+    position: relative;
+    overflow: hidden;
+    padding-block: clamp(2.25rem, 4.5vw, 3.5rem) clamp(3rem, 6vw, 5rem);
+    background: linear-gradient(180deg, #fff 0%, var(--c-bg) 100%);
+    border-bottom: 1px solid var(--c-line);
+  }
+
+  .service-hero-grid-bg {
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(rgba(29, 78, 216, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(29, 78, 216, 0.05) 1px, transparent 1px);
+    background-size: 52px 52px;
+    mask-image: radial-gradient(ellipse at 82% 18%, #000 4%, transparent 62%);
+    -webkit-mask-image: radial-gradient(ellipse at 82% 18%, #000 4%, transparent 62%);
+    pointer-events: none;
+  }
+
+  .service-hero .container {
+    position: relative;
+  }
+
+  .service-hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.82fr);
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: center;
+    margin-top: clamp(1.5rem, 3vw, 2.4rem);
+  }
+
+  h1 {
+    margin-bottom: 1.1rem;
+    font-size: clamp(2rem, 4.6vw, 3.35rem);
+    letter-spacing: -0.032em;
+  }
+
+  .lead {
+    margin-bottom: 1.6rem;
+  }
+
+  .hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.2rem;
+    margin: 1.7rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .hero-meta li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin: 0;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--c-ink-soft);
+  }
+
+  .hero-meta :global(svg) {
+    color: var(--c-primary);
+    flex-shrink: 0;
+  }
+
+  .service-hero-media {
+    position: relative;
+    margin: 0;
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1px solid var(--c-line);
+    box-shadow: var(--shadow-lg);
+    background: var(--c-bg-deep);
+  }
+
+  .service-hero-media img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+
+  .service-hero-media figcaption {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.8rem 1rem;
+    background: #fff;
+    font-size: 0.78rem;
+    color: var(--c-muted);
+  }
+
+  .media-badge {
+    display: inline-flex;
+    padding: 0.2rem 0.55rem;
+    border-radius: var(--radius-pill);
+    background: var(--c-soft);
+    color: var(--c-primary-700);
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .intro-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+    gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: start;
+  }
+
+  .intro-sticky {
+    position: sticky;
+    top: calc(var(--header-h) + 2rem);
+  }
+
+  .intro-paragraphs {
+    font-size: 1.02rem;
+    line-height: 1.78;
+    color: var(--c-ink-soft);
+  }
+
+  .intro-paragraphs p:last-child {
+    margin-bottom: 0;
+  }
+
+  .pain-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.9rem;
+    margin-top: 2rem;
+  }
+
+  .pain-card {
+    padding: 1.2rem;
+    border: 1px solid var(--c-line);
+    border-radius: var(--radius-sm);
+    background: #fff;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .pain-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    margin-bottom: 0.7rem;
+    border-radius: 10px;
+    background: var(--c-soft);
+    color: var(--c-primary);
+  }
+
+  .pain-card h3 {
+    margin-bottom: 0.35rem;
+    font-size: 0.95rem;
+    line-height: 1.4;
+  }
+
+  .pain-card p {
+    margin: 0;
+    font-size: 0.84rem;
+    line-height: 1.6;
+    color: var(--c-muted);
+  }
+
+  .scope-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.1rem;
+  }
+
+  .scope-group {
+    display: flex;
+    flex-direction: column;
+    padding: clamp(1.3rem, 2.5vw, 1.8rem);
+    border: 1px solid var(--c-line);
+    border-radius: var(--radius);
+    background: linear-gradient(180deg, #fff, #fbfcff);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .scope-group:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
+  .scope-group h3 {
+    margin-bottom: 0.5rem;
+    font-size: 1.12rem;
+  }
+
+  .scope-group > p {
+    margin-bottom: 1.1rem;
+    font-size: 0.9rem;
+    line-height: 1.65;
+    color: var(--c-muted);
+  }
+
+  .spec-list {
+    display: grid;
+    gap: 0.55rem;
+    margin: auto 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .spec-list li {
+    display: grid;
+    gap: 0.1rem;
+    margin: 0;
+    padding: 0.6rem 0.7rem;
+    border-radius: var(--radius-xs);
+    background: var(--c-bg);
+  }
+
+  .spec-name {
+    font-family: var(--font-display);
+    font-size: 0.85rem;
+    font-weight: 650;
+    color: var(--c-ink);
+  }
+
+  .spec-detail {
+    font-size: 0.78rem;
+    line-height: 1.5;
+    color: var(--c-muted);
+  }
+
+  .compliance {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(130deg, var(--c-ink), var(--c-primary-900));
+    color: rgba(255, 255, 255, 0.74);
+  }
+
+  .compliance-grid-bg {
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse at 20% 30%, #000 10%, transparent 70%);
+    -webkit-mask-image: radial-gradient(ellipse at 20% 30%, #000 10%, transparent 70%);
+  }
+
+  .compliance-grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: start;
+  }
+
+  .compliance-copy h2 {
+    color: #fff;
+  }
+
+  .compliance-copy .eyebrow {
+    color: var(--c-sky);
+  }
+
+  .compliance-copy .lead {
+    color: rgba(255, 255, 255, 0.7);
+  }
+
+  .compliance-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.9rem;
+  }
+
+  .compliance-item {
+    display: flex;
+    gap: 0.7rem;
+    padding: 1.1rem;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: var(--radius-sm);
+    background: rgba(255, 255, 255, 0.04);
+  }
+
+  .compliance-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: rgba(56, 189, 248, 0.16);
+    color: var(--c-sky);
+  }
+
+  .compliance-item h3 {
+    margin-bottom: 0.3rem;
+    color: #fff;
+    font-size: 0.92rem;
+    line-height: 1.4;
+  }
+
+  .compliance-item p {
+    margin: 0;
+    font-size: 0.82rem;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.66);
+  }
+
+  .portfolio-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.1rem;
+  }
+
+  .portfolio-row > div {
+    max-width: 420px;
+  }
+
+  @media (max-width: 980px) {
+    .service-hero-grid,
+    .intro-grid,
+    .compliance-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .intro-sticky {
+      position: static;
+    }
+
+    .service-hero-media {
+      max-width: 620px;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .scope-grid,
+    .pain-grid,
+    .compliance-list {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

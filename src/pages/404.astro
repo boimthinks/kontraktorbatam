@@ -1,0 +1,115 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import { SITE } from '../config/site';
+---
+
+<BaseLayout
+  title="Halaman Tidak Ditemukan | Kontraktor Batam"
+  description="Halaman yang Anda cari tidak tersedia. Kembali ke beranda atau hubungi Kontraktor Batam."
+  noindex
+>
+  <section class="notfound">
+    <div class="notfound-grid-bg" aria-hidden="true"></div>
+    <div class="container notfound-inner">
+      <p class="notfound-code">404</p>
+      <h1>Halaman tidak ditemukan</h1>
+      <p class="lead">
+        Alamat yang Anda buka mungkin sudah berubah atau tidak tersedia. Anda
+        bisa kembali ke beranda atau langsung menghubungi tim kami.
+      </p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="/">
+          Kembali ke Beranda
+          <Icon name="arrow" size={17} />
+        </a>
+        <a class="btn btn-ghost" href={SITE.whatsappHref} target="_blank" rel="noopener">
+          <Icon name="whatsapp" size={18} />
+          Hubungi WhatsApp
+        </a>
+      </div>
+      <nav class="notfound-links" aria-label="Tautan populer">
+        <a href="/sipil-konstruksi">Sipil &amp; Konstruksi</a>
+        <a href="/hvac-air-conditioning">HVAC</a>
+        <a href="/elektrikal">Elektrikal</a>
+        <a href="/sektor/pabrik-kawasan-industri">Pabrik</a>
+        <a href="/kontak">Kontak</a>
+      </nav>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .notfound {
+    position: relative;
+    overflow: hidden;
+    min-height: 68vh;
+    display: flex;
+    align-items: center;
+    padding-block: clamp(3rem, 8vw, 6rem);
+    background: linear-gradient(180deg, #fff, var(--c-bg));
+  }
+
+  .notfound-grid-bg {
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(rgba(29, 78, 216, 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(29, 78, 216, 0.06) 1px, transparent 1px);
+    background-size: 52px 52px;
+    mask-image: radial-gradient(ellipse at 50% 40%, #000 5%, transparent 65%);
+    -webkit-mask-image: radial-gradient(ellipse at 50% 40%, #000 5%, transparent 65%);
+  }
+
+  .notfound-inner {
+    position: relative;
+    max-width: 720px;
+    text-align: center;
+  }
+
+  .notfound-code {
+    margin: 0 0 0.5rem;
+    font-family: var(--font-display);
+    font-size: clamp(4rem, 12vw, 8rem);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.06em;
+    color: transparent;
+    background: linear-gradient(135deg, var(--c-primary), var(--c-sky));
+    -webkit-background-clip: text;
+    background-clip: text;
+  }
+
+  h1 {
+    margin-bottom: 0.8rem;
+    font-size: clamp(1.7rem, 4vw, 2.5rem);
+  }
+
+  .lead {
+    margin-inline: auto;
+    margin-bottom: 1.6rem;
+  }
+
+  .notfound-inner .btn-row {
+    justify-content: center;
+  }
+
+  .notfound-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem 1.2rem;
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--c-line);
+  }
+
+  .notfound-links a {
+    font-size: 0.84rem;
+    font-weight: 550;
+    color: var(--c-muted);
+  }
+
+  .notfound-links a:hover {
+    color: var(--c-primary);
+  }
+</style>

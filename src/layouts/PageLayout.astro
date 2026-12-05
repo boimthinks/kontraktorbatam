@@ -1,0 +1,64 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import CTASection from '../components/CTASection.astro';
+
+interface Props {
+  title: string;
+  h1?: string;
+  description: string;
+  eyebrow?: string;
+  lead?: string;
+  breadcrumbs: { label: string; href?: string }[];
+  image?: string;
+  imageWidth?: number;
+  imageHeight?: number;
+  keywords?: string[];
+  jsonLd?: Record<string, unknown>[];
+  align?: 'left' | 'center';
+  cta?: boolean;
+  canonical?: string;
+}
+
+const {
+  title,
+  h1,
+  description,
+  eyebrow,
+  lead,
+  breadcrumbs,
+  image,
+  imageWidth,
+  imageHeight,
+  keywords,
+  jsonLd,
+  align = 'left',
+  cta = true,
+  canonical,
+} = Astro.props;
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  image={image}
+  imageWidth={imageWidth}
+  imageHeight={imageHeight}
+  keywords={keywords}
+  jsonLd={jsonLd}
+  canonical={canonical}
+>
+  <PageHero
+    eyebrow={eyebrow}
+    title={h1 ?? title}
+    lead={lead}
+    breadcrumbs={breadcrumbs}
+    align={align}
+  >
+    <slot name="hero" />
+  </PageHero>
+
+  <slot />
+
+  {cta && <CTASection />}
+</BaseLayout>

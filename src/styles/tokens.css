@@ -1,0 +1,52 @@
+:root {
+  /* Warna inti */
+  --c-primary: #1d4ed8;
+  --c-primary-600: #1e40af;
+  --c-primary-700: #1e3a8a;
+  --c-primary-900: #0f2557;
+  --c-ink: #0b1b3a;
+  --c-ink-soft: #1c2f52;
+  --c-bg: #f6f8fc;
+  --c-bg-deep: #eef3fb;
+  --c-surface: #ffffff;
+  --c-muted: #5a6782;
+  --c-muted-2: #7b869c;
+  --c-sky: #38bdf8;
+  --c-sky-soft: #e3f4fe;
+  --c-soft: #e8effd;
+  --c-line: rgba(11, 27, 58, 0.09);
+  --c-line-strong: rgba(11, 27, 58, 0.16);
+  --c-success: #0f9d6e;
+  --c-wa: #25d366;
+
+  /* Tipografi */
+  --font-display: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', system-ui,
+    sans-serif;
+  --font-sans: 'Inter Variable', Inter, system-ui, -apple-system, 'Segoe UI',
+    Roboto, sans-serif;
+
+  /* Ukuran & jarak */
+  --maxw: 1200px;
+  --maxw-narrow: 860px;
+  --gutter: clamp(1.15rem, 4vw, 2.5rem);
+  --section-y: clamp(3.75rem, 8vw, 7rem);
+  --radius: 18px;
+  --radius-sm: 12px;
+  --radius-xs: 8px;
+  --radius-pill: 999px;
+
+  /* Bayangan */
+  --shadow-sm: 0 1px 2px rgba(11, 27, 58, 0.05),
+    0 2px 8px rgba(11, 27, 58, 0.04);
+  --shadow-md: 0 4px 14px rgba(11, 27, 58, 0.06),
+    0 14px 38px rgba(11, 27, 58, 0.07);
+  --shadow-lg: 0 12px 30px rgba(29, 78, 216, 0.12),
+    0 34px 70px rgba(11, 27, 58, 0.14);
+
+  /* Animasi */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Header */
+  --header-h: 76px;
+}
