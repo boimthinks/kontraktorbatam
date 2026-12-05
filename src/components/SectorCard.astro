@@ -1,5 +1,6 @@
 ---
 import Icon from './Icon.astro';
+import { sectorHref } from '../lib/links';
 
 interface Props {
   slug: string;
@@ -13,7 +14,7 @@ interface Props {
 const { slug, title, desc, icon, image, imageAlt = '' } = Astro.props;
 ---
 
-<a class:list={['sector-card', 'card', { 'has-image': Boolean(image) }]} href={`/sektor/${slug}`}>
+<a class:list={['sector-card', 'card', { 'has-image': Boolean(image) }]} href={sectorHref(slug)}>
   {
     image && (
       <div class="card-media">

@@ -18,7 +18,7 @@ pubDate: 2027-12-01
 draft: false
 ---
 
-Retak rambut di dinding yang muncul beberapa bulan setelah bangunan berdiri sering dianggap masalah plester. Dinding dibongkar, diplester ulang, lalu retak lagi di tempat yang sama. Pada banyak kasus yang kami temui di Batam, penyebabnya bukan plester, melainkan penurunan sebagian titik [pondasi](/sipil-konstruksi) yang tidak sama dengan titik lainnya.
+Retak rambut di dinding yang muncul beberapa bulan setelah bangunan berdiri sering dianggap masalah plester. Dinding dibongkar, diplester ulang, lalu retak lagi di tempat yang sama. Pada banyak kasus yang kami temui di Batam, penyebabnya bukan plester, melainkan penurunan sebagian titik [pondasi](/sipil-konstruksi/) yang tidak sama dengan titik lainnya.
 
 Di kota yang lahannya banyak berasal dari pematangan, sebagian area Batam berdiri di atas tanah timbunan, dan sebagian lain punya lapisan sisa bauksit. Keduanya memberi karakter tanah yang berbeda dari lokasi di kota lain. Artikel ini membahas cara memeriksa tanah, memilih jenis pondasi, dan mengendalikan penurunan sebelum bangunan didirikan.
 
@@ -99,7 +99,7 @@ Pondasi adalah pekerjaan paling awal, sehingga keputusan di tahap ini menentukan
 - Titik grounding peralatan perlu disiapkan sebelum lantai beton menutup area.
 - Untuk pekerjaan di antara unit ruko yang sudah beroperasi, metode tanpa getaran lebih aman.
 
-Pada bangunan yang berdiri rapat seperti [ruko dan toko komersial](/sektor/ruko-toko-komersial), getaran pemancangan bisa mempengaruhi dinding unit sebelah. Ini alasan strauss pile sering dipilih meski pekerjaannya lebih lambat.
+Pada bangunan yang berdiri rapat seperti [ruko dan toko komersial](/sektor/ruko-toko-komersial/), getaran pemancangan bisa mempengaruhi dinding unit sebelah. Ini alasan strauss pile sering dipilih meski pekerjaannya lebih lambat.
 
 ## Variabel biaya yang perlu dibuka
 
@@ -132,6 +132,6 @@ Hal yang layak diperiksa sebelum menunjuk pelaksana:
 - Dokumentasi pekerjaan, termasuk kedalaman aktual per titik.
 - Kepatuhan pada K3 dan izin kerja di lingkungan yang beroperasi.
 
-Untuk proyek [gedung perkantoran](/sektor/gedung-perkantoran) di kawasan yang tanahnya sudah dipadatkan bertahun-tahun, hasil pemeriksaan tanah biasanya lebih baik dibanding lahan yang baru ditimbun. Meski begitu, pengujian tetap perlu, karena perbedaan antar titik tidak selalu terlihat dari permukaan.
+Untuk proyek [gedung perkantoran](/sektor/gedung-perkantoran/) di kawasan yang tanahnya sudah dipadatkan bertahun-tahun, hasil pemeriksaan tanah biasanya lebih baik dibanding lahan yang baru ditimbun. Meski begitu, pengujian tetap perlu, karena perbedaan antar titik tidak selalu terlihat dari permukaan.
 
 Tim teknis kami bisa memeriksa kondisi tanah dan menyusun RAB berdasarkan volume pekerjaan nyata. Hubungi WhatsApp kontak proyek untuk mengatur survei.

@@ -10,7 +10,7 @@ import FAQ from '../components/FAQ.astro';
 import ProcessTimeline from '../components/ProcessTimeline.astro';
 import CTASection from '../components/CTASection.astro';
 import Icon from '../components/Icon.astro';
-import { serviceBySlug } from '../lib/links';
+import { serviceBySlug, serviceHref } from '../lib/links';
 import { serviceSchema, breadcrumbSchema, faqSchema } from '../lib/schema';
 
 interface Props {
@@ -19,7 +19,7 @@ interface Props {
 
 const { service } = Astro.props;
 const { data } = service;
-const serviceUrl = `${SITE.url}/${service.id}`;
+const serviceUrl = `${SITE.url}${serviceHref(service.id)}`;
 
 const portfolio = (await getCollection('portfolio'))
   .filter((item) => item.data.services.includes(service.id))

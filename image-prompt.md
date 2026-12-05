@@ -1,11 +1,11 @@
 # Image Prompt Halaman Layanan, Sektor, Blog, OG & Tentang Kami
 
-Prompt bahasa Inggris siap salin ke Google Flow untuk seluruh gambar konten proyek: hero halaman layanan, hero halaman sektor, kartu portfolio, cover artikel blog, gambar meta OG, dan hero halaman Tentang Kami. Gambar konten memakai rasio **4:3** (800 × 597 piksel), sedangkan gambar OG dan Tentang Kami memakai rasio **1.91:1** (1200 × 630 piksel).
+Prompt bahasa Inggris siap salin ke Google Flow untuk seluruh gambar konten proyek: hero halaman layanan, hero halaman sektor, kartu portfolio, cover artikel blog, gambar meta OG, dan hero halaman Tentang Kami. Gambar konten memakai rasio **4:3** (800 × 597 piksel). Gambar meta OG memakai rasio **16:9** (800 × 447 piksel), sedangkan hero Tentang Kami memakai **4:3** (800 × 597 piksel).
 
 - **Model:** Nano Banana Pro / Agent
-- **Lokasi simpan:** `public/images/layanan/<slug>.webp`, `public/images/sektor/<slug>.webp`, `public/images/portfolio/<slug>.webp`, `public/images/blog/<slug>.webp`, dan `public/images/og/<nama>.jpg`
+- **Lokasi simpan:** `public/images/layanan/<slug>.webp`, `public/images/sektor/<slug>.webp`, `public/images/portfolio/<slug>.webp`, `public/images/blog/<slug>.webp`, dan `public/images/og/<nama>.webp`
 - **Catatan:** nama berkas sudah sama dengan slug halaman atau artikel, jadi hasil generate cukup disimpan menimpa berkas lama.
-- **Status:** 25 gambar konten sudah terpasang di folder tujuan (6 Desember 2026), ukuran 800 × 597 px: 6 layanan, 6 sektor, 6 portfolio, dan 7 cover blog. Enam artikel gelombang kedua sudah terbit dengan tanggal 1 sampai 6 Desember 2027. Artikel `harga-cor-beton-lantai-pabrik-batam` masih berstatus draf. Dua prompt gambar OG dan Tentang Kami (nomor 26 dan 27) belum digenerate.
+- **Status:** 25 gambar konten sudah terpasang di folder tujuan (6 Desember 2026), ukuran 800 × 597 px: 6 layanan, 6 sektor, 6 portfolio, dan 7 cover blog. Enam artikel gelombang kedua sudah terbit dengan tanggal 1 sampai 6 Desember 2027. Artikel `harga-cor-beton-lantai-pabrik-batam` masih berstatus draf. Gambar OG beranda (nomor 26) dan hero Tentang Kami (nomor 27) sudah terpasang. Prompt OG indeks blog (nomor 28) belum digenerate; selama belum ada, halaman `/blog`, `/portfolio`, dan `/kontak` memakai gambar OG `kontraktor-batam.jpg` sebagai bawaan.
 
 ---
 
@@ -236,3 +236,11 @@ Dua gambar di bagian ini dipakai untuk keperluan berbagi tautan (Open Graph) dan
 **Halaman:** `/tentang-kami` | **Target File:** `public/images/og/tentang-kami-coordination.jpg` | **Rasio:** `1.91:1` | **Ukuran:** `1200 × 630` | **Model:** Nano Banana Pro / Agent
 
 > Medium wide eye-level shot of a project coordination meeting in a modest meeting room of a contractor office in Batam. Three Indonesian professionals in their thirties, Southeast Asian facial features, warm tan skin with one Indonesian woman with Javanese features and two Indonesian men, wearing plain solid-color business casual clothing in navy, white and light grey, standing around a large table with a printed floor plan, piping layout drawing and a ducting shop drawing spread out, one person pointing at a pipe routing line while the others lean in to check the drawing. Laptop with a schedule spreadsheet and a folder of contractor drawings on the corner of the table, whiteboard with a simple work sequence written in marker on the back wall, glass partition with daylight from a window showing tropical trees outside, soft warm daylight mixed with neutral room light, realistic paper texture, matte table surface and clean modern office finishes, shot on 35mm lens at f/4, natural color grading, candid corporate documentary photography, crisp depth of field.
+
+---
+
+### 28. OG Image Indeks Blog
+
+**Halaman:** `/blog` (hanya untuk meta OG, tidak tampil di halaman) | **Target File:** `public/images/og/og-blog-kontraktor-batam.webp` | **Rasio:** `16:9` | **Ukuran:** `800 × 447` | **Model:** Nano Banana Pro / Agent
+
+> Medium wide eye-level shot of an Indonesian male site engineer in his thirties, Southeast Asian facial features, warm tan skin and short black hair, wearing a plain grey short-sleeve work shirt, dark trousers, safety glasses and a white hard hat, crouching slightly beside a wall-mounted chilled water pipe header in a factory utility room in Batam, writing an observation on a clipboard with a pen while checking a pressure gauge above the pipe run. Insulated pipe with clean aluminium jacketing, a small pump skid with motor coupling beside him, cable tray and ducting visible on the wall behind, one page of a printed technical checklist tucked under the clipboard clip. Cool even utility room lighting with a warm patch of daylight from an open door behind him, realistic galvanized steel sheen, matte insulation jacket texture and worn clipboard edges, shot on 35mm lens at f/4, natural color grading, candid technical documentation photography, wide safe margins on the left and right so the frame reads well when cropped for link previews, crisp depth of field.

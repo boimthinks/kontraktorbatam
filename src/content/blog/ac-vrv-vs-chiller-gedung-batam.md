@@ -20,7 +20,7 @@ draft: false
 
 Pilihan antara sistem VRV/VRF dan chiller untuk gedung kantor atau mall di Batam bukan sekadar soal harga alat. Dua sistem ini punya cara kerja berbeda, dan perbedaan itu terasa setelah gedung dipakai beberapa tahun: saat penyewa berganti, saat unit outdoor berkarat karena udara laut, dan saat tagihan listrik naik di bulan dengan pemakaian puncak.
 
-Banyak keputusan diambil dari pengalaman proyek di kota lain. Di Batam, kelembapan yang tinggi dan udara pesisir mengubah beberapa asumsi. Artikel ini membahas keduanya dari sisi kapasitas, zonasi, efisiensi, dan perawatan, termasuk hal yang sering terjadi pada [instalasi tata udara gedung](/hvac-air-conditioning) di kawasan pesisir.
+Banyak keputusan diambil dari pengalaman proyek di kota lain. Di Batam, kelembapan yang tinggi dan udara pesisir mengubah beberapa asumsi. Artikel ini membahas keduanya dari sisi kapasitas, zonasi, efisiensi, dan perawatan, termasuk hal yang sering terjadi pada [instalasi tata udara gedung](/hvac-air-conditioning/) di kawasan pesisir.
 
 ## Kondisi yang membuat Batam berbeda
 
@@ -133,6 +133,6 @@ Hal yang layak diperiksa sebelum menunjuk pelaksana:
 - Kesediaan bekerja dengan aturan pengelola mall serta jadwal malam.
 - Garansi jelas untuk unit dan pekerjaan instalasi.
 
-Untuk bangunan seperti [gedung perkantoran](/sektor/gedung-perkantoran) atau [mall dan pusat perbelanjaan](/sektor/mall-pusat-perbelanjaan) di Batam, koordinasi dengan ducting dan plafon sering lebih menentukan jadwal daripada pemasangan unitnya sendiri. Menyatukan pekerjaan ini dalam satu jadwal mengurangi risiko bongkar ulang plafon.
+Untuk bangunan seperti [gedung perkantoran](/sektor/gedung-perkantoran/) atau [mall dan pusat perbelanjaan](/sektor/mall-pusat-perbelanjaan/) di Batam, koordinasi dengan ducting dan plafon sering lebih menentukan jadwal daripada pemasangan unitnya sendiri. Menyatukan pekerjaan ini dalam satu jadwal mengurangi risiko bongkar ulang plafon.
 
 Tim teknis kami bisa menghitung beban, menilai kondisi eksisting, dan menyusun RAB berdasarkan volume kerja nyata. Hubungi WhatsApp kontak proyek untuk mengatur survei lokasi.

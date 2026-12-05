@@ -9,7 +9,7 @@ import CTASection from '../components/CTASection.astro';
 import GoogleSourcePreferences from '../components/GoogleSourcePreferences.astro';
 import Icon from '../components/Icon.astro';
 import { formatDate, readingTime } from '../lib/articles';
-import { serviceBySlug, sectorBySlug, serviceTitle } from '../lib/links';
+import { HREF, articleHref, serviceBySlug, sectorBySlug, serviceTitle } from '../lib/links';
 import { articleSchema, breadcrumbSchema } from '../lib/schema';
 
 interface Props {
@@ -18,7 +18,7 @@ interface Props {
 
 const { article } = Astro.props;
 const { data } = article;
-const articleUrl = `${SITE.url}/blog/${article.id}`;
+const articleUrl = `${SITE.url}${articleHref(article.id)}`;
 const minutes = readingTime(article.body ?? '');
 
 const primary = serviceBySlug(data.primaryService);
@@ -33,7 +33,7 @@ const relatedSectors = data.targetSectors
 
 const crumbs = [
   { label: 'Beranda', href: '/' },
-  { label: 'Blog', href: '/blog' },
+  { label: 'Blog', href: HREF.blog },
   { label: data.title },
 ];
 
@@ -50,7 +50,7 @@ const schema = [
   }),
   breadcrumbSchema([
     { name: 'Beranda', url: SITE.url },
-    { name: 'Blog', url: `${SITE.url}/blog` },
+    { name: 'Blog', url: `${SITE.url}${HREF.blog}` },
     { name: data.title, url: articleUrl },
   ]),
 ];

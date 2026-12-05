@@ -21,7 +21,7 @@ Jalur pipa udara kompresor jarang jadi bahan pembicaraan sampai alat pneumatik m
 
 Pemilihan material untuk jalur udara bertekanan di Batam punya satu variabel tambahan yang sering diabaikan: udara pesisir. Pipa galvanis yang biasa dipakai di kota lain bisa berumur jauh lebih pendek di sini. Sebaliknya, pipa PPR yang rapi di ruang tertutup bisa bermasalah kalau dipasang di area terbuka tanpa perlindungan.
 
-Artikel ini membahas tiga pilihan material yang paling sering dibandingkan di pabrik Batam, yaitu [instalasi pipa udara kompresor](/mekanikal-plumbing) berbahan PPR, galvanis, dan stainless, beserta detail pemasangan yang menentukan hasilnya.
+Artikel ini membahas tiga pilihan material yang paling sering dibandingkan di pabrik Batam, yaitu [instalasi pipa udara kompresor](/mekanikal-plumbing/) berbahan PPR, galvanis, dan stainless, beserta detail pemasangan yang menentukan hasilnya.
 
 ## Gejala jalur udara yang tidak sehat
 
@@ -98,7 +98,7 @@ Beberapa hal kecil yang membedakan jalur rapi dan jalur bermasalah:
 - Penyangga pipa diberi jarak sesuai diameter, dan tidak menempel langsung ke struktur tanpa isolasi getaran.
 - Jalur pipa udara dipisahkan dari jalur ducting panas dan kabel yang berpotensi panas.
 
-Di pabrik yang sedang beroperasi, koordinasi jalur dengan [pekerjaan sipil dan struktur](/sipil-konstruksi) juga penting. Jalur baru yang melintasi balok atau dak sering memaksa perubahan rute, dan keputusan ini lebih murah kalau dibahas sebelum pengecoran.
+Di pabrik yang sedang beroperasi, koordinasi jalur dengan [pekerjaan sipil dan struktur](/sipil-konstruksi/) juga penting. Jalur baru yang melintasi balok atau dak sering memaksa perubahan rute, dan keputusan ini lebih murah kalau dibahas sebelum pengecoran.
 
 ## Uji tekan dan serah terima
 
@@ -145,6 +145,6 @@ Sebelum memilih pelaksana untuk pekerjaan jalur udara, beberapa hal ini layak di
 - Kesediaan bekerja dalam aturan K3 kawasan industri, termasuk izin kerja.
 - Dokumentasi as built setelah pekerjaan selesai.
 
-Untuk proyek di [pabrik dan kawasan industri Batam](/sektor/pabrik-kawasan-industri), dua hal biasanya jadi penentu jadwal: izin kerja di kawasan dan koordinasi dengan jadwal produksi. Keduanya lebih mudah diatur bila pelaksana sudah biasa bekerja di lingkungan seperti itu.
+Untuk proyek di [pabrik dan kawasan industri Batam](/sektor/pabrik-kawasan-industri/), dua hal biasanya jadi penentu jadwal: izin kerja di kawasan dan koordinasi dengan jadwal produksi. Keduanya lebih mudah diatur bila pelaksana sudah biasa bekerja di lingkungan seperti itu.
 
 Tim teknis kami bisa memeriksa jalur eksisting dan menyusun RAB berdasarkan volume kerja nyata. Hubungi WhatsApp kontak proyek untuk mengatur survei.

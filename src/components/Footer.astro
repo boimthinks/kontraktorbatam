@@ -3,6 +3,7 @@ import { SERVICES, SECTORS, SITE } from '../config/site';
 import Logo from './Logo.astro';
 import Icon from './Icon.astro';
 import GoogleSourcePreferences from './GoogleSourcePreferences.astro';
+import { HREF, serviceHref, sectorHref } from '../lib/links';
 
 const year = new Date().getFullYear();
 ---
@@ -42,7 +43,7 @@ const year = new Date().getFullYear();
       <h2>Layanan</h2>
       <ul>
         {SERVICES.map((service) => (
-          <li><a href={`/${service.slug}`}>{service.title}</a></li>
+          <li><a href={serviceHref(service.slug)}>{service.title}</a></li>
         ))}
       </ul>
     </nav>
@@ -51,7 +52,7 @@ const year = new Date().getFullYear();
       <h2>Sektor</h2>
       <ul>
         {SECTORS.map((sector) => (
-          <li><a href={`/sektor/${sector.slug}`}>{sector.title}</a></li>
+          <li><a href={sectorHref(sector.slug)}>{sector.title}</a></li>
         ))}
       </ul>
     </nav>
@@ -59,10 +60,10 @@ const year = new Date().getFullYear();
     <div class="footer-col">
       <h2>Perusahaan</h2>
       <ul>
-        <li><a href="/tentang-kami">Tentang Kami</a></li>
-        <li><a href="/portfolio">Portfolio</a></li>
-        <li><a href="/blog">Blog Teknis</a></li>
-        <li><a href="/kontak">Kontak</a></li>
+        <li><a href={HREF.tentangKami}>Tentang Kami</a></li>
+        <li><a href={HREF.portfolio}>Portfolio</a></li>
+        <li><a href={HREF.blog}>Blog Teknis</a></li>
+        <li><a href={HREF.kontak}>Kontak</a></li>
       </ul>
       <h2 class="footer-area-title">Area Layanan</h2>
       <p class="footer-area">{SITE.areas.join(' · ')}</p>

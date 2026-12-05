@@ -1,4 +1,5 @@
 import { SITE, SERVICES } from '../config/site';
+import { serviceHref } from './links';
 
 const ORG_ID = `${SITE.url}/#organization`;
 const WEBSITE_ID = `${SITE.url}/#website`;
@@ -62,7 +63,7 @@ export function organizationSchema() {
         itemOffered: {
           '@type': 'Service',
           name: s.title,
-          url: `${SITE.url}/${s.slug}`,
+          url: `${SITE.url}${serviceHref(s.slug)}`,
         },
       })),
     },

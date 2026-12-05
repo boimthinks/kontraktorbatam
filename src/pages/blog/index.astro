@@ -5,6 +5,7 @@ import Icon from '../../components/Icon.astro';
 import { getPublishedArticles } from '../../lib/articles';
 import { SERVICES, SITE } from '../../config/site';
 import { webPageSchema, breadcrumbSchema } from '../../lib/schema';
+import { serviceHref } from '../../lib/links';
 
 const articles = await getPublishedArticles();
 
@@ -16,11 +17,11 @@ const schema = [
   webPageSchema({
     name: title,
     description,
-    url: `${SITE.url}/blog`,
+    url: `${SITE.url}/blog/`,
   }),
   breadcrumbSchema([
     { name: 'Beranda', url: SITE.url },
-    { name: 'Blog', url: `${SITE.url}/blog` },
+    { name: 'Blog', url: `${SITE.url}/blog/` },
   ]),
 ];
 
@@ -41,7 +42,9 @@ const upcoming = [
   eyebrow="Blog"
   lead="Panduan lapangan tentang material, metode, dan variabel biaya pekerjaan kontraktor di Batam. Ditulis dari sudut pandang teknis, bukan definisi umum."
   breadcrumbs={[{ label: 'Beranda', href: '/' }, { label: 'Blog' }]}
-  image="/images/og/kontraktor-batam.jpg"
+  image="/images/og/og-blog-kontraktor-batam.webp"
+  imageWidth={800}
+  imageHeight={447}
   jsonLd={schema}
 >
   <section class="section">
@@ -97,7 +100,7 @@ const upcoming = [
       <div class="blog-service-links">
         {
           SERVICES.map((service) => (
-            <a href={`/${service.slug}`} class="blog-service-link">
+            <a href={serviceHref(service.slug)} class="blog-service-link">
               <Icon name={service.icon} size={18} />
               {service.title}
             </a>

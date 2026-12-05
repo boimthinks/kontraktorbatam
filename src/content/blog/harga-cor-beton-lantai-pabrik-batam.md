@@ -62,9 +62,9 @@ Di iklim Batam yang panas dan lembap, penguapan permukaan bisa cepat. Pengecoran
 
 ## Kapan perlu melibatkan kontraktor sipil
 
-Jika lantai akan menahan forklift, rak tinggi, atau mesin, sebaiknya libatkan [kontraktor sipil dan konstruksi Batam](/sipil-konstruksi) sejak tahap perencanaan. Mereka bisa memeriksa kondisi tanah, mengusulkan tebal dan pembesian, serta menyusun urutan pekerjaan agar tidak bentrok dengan instalasi mekanikal dan listrik.
+Jika lantai akan menahan forklift, rak tinggi, atau mesin, sebaiknya libatkan [kontraktor sipil dan konstruksi Batam](/sipil-konstruksi/) sejak tahap perencanaan. Mereka bisa memeriksa kondisi tanah, mengusulkan tebal dan pembesian, serta menyusun urutan pekerjaan agar tidak bentrok dengan instalasi mekanikal dan listrik.
 
-Untuk proyek di [pabrik dan kawasan industri Batam](/sektor/pabrik-kawasan-industri), koordinasi dengan jalur pipa, kabel, dan drainase biasanya lebih rumit daripada pengecoran itu sendiri. Menyelesaikan koordinasi ini di awal lebih murah daripada membongkar lantai yang baru selesai.
+Untuk proyek di [pabrik dan kawasan industri Batam](/sektor/pabrik-kawasan-industri/), koordinasi dengan jalur pipa, kabel, dan drainase biasanya lebih rumit daripada pengecoran itu sendiri. Menyelesaikan koordinasi ini di awal lebih murah daripada membongkar lantai yang baru selesai.
 
 ## Kesimpulan
 

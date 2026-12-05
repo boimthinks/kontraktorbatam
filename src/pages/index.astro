@@ -12,6 +12,7 @@ import CTASection from '../components/CTASection.astro';
 import Icon from '../components/Icon.astro';
 import { SERVICES, SECTORS, SITE } from '../config/site';
 import { faqSchema } from '../lib/schema';
+import { HREF } from '../lib/links';
 
 const faqs = [
   {
@@ -199,7 +200,7 @@ const description =
             ))}
           </div>
           <div class="section-more" data-reveal>
-            <a class="btn btn-ghost" href="/portfolio">
+            <a class="btn btn-ghost" href={HREF.portfolio}>
               Lihat semua lingkup pekerjaan
               <Icon name="arrow" size={16} />
             </a>

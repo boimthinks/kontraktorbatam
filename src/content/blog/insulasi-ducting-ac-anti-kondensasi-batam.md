@@ -20,7 +20,7 @@ draft: false
 
 Plafon yang basah beberapa minggu setelah renovasi sering dituduh bocor atap. Setelah dibongkar, ternyata sumbernya ducting AC yang berembun. Air menetes pelan, merusak gypsum, lalu memunculkan jamur di sudut ruangan. Pemilik biasanya baru sadar ketika plafon sudah berubah warna.
 
-Kejadian seperti ini cukup sering di Batam karena udara lembap sepanjang tahun. Artikel ini membahas [insulasi dan cladding ducting serta pipa tata udara](/fabrikasi-ducting) dari sisi penyebab embun, pilihan bahan, dan detail pemasangan yang menentukan hasil.
+Kejadian seperti ini cukup sering di Batam karena udara lembap sepanjang tahun. Artikel ini membahas [insulasi dan cladding ducting serta pipa tata udara](/fabrikasi-ducting/) dari sisi penyebab embun, pilihan bahan, dan detail pemasangan yang menentukan hasil.
 
 ## Kenapa kondensasi jadi masalah utama di Batam
 
@@ -129,6 +129,6 @@ Hal yang layak diperiksa:
 - Koordinasi dengan pekerjaan ducting dan air balancing.
 - Garansi untuk sambungan dan pemasangan.
 
-Untuk [hotel, resort, dan villa](/sektor/hotel-resort-villa) di Batam, pekerjaan ini biasanya berjalan bersamaan dengan pekerjaan interior, sehingga waktu pemeriksaan sering terbatas. Untuk [apartemen dan hunian bertingkat](/sektor/apartemen-hunian-bertingkat), pekerjaan di satu unit harus memperhatikan unit lain dan jalur shaft.
+Untuk [hotel, resort, dan villa](/sektor/hotel-resort-villa/) di Batam, pekerjaan ini biasanya berjalan bersamaan dengan pekerjaan interior, sehingga waktu pemeriksaan sering terbatas. Untuk [apartemen dan hunian bertingkat](/sektor/apartemen-hunian-bertingkat/), pekerjaan di satu unit harus memperhatikan unit lain dan jalur shaft.
 
 Tim teknis kami bisa memeriksa jalur eksisting dan menyusun RAB berdasarkan luas permukaan dan jenis bahan. Hubungi WhatsApp kontak proyek untuk mengatur survei.

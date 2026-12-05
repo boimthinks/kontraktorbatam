@@ -20,7 +20,7 @@ draft: false
 
 Grounding yang buruk jarang langsung mematikan pabrik. Yang terjadi lebih sering adalah gangguan kecil yang muncul bergantian: board kontrol mesin reset sendiri, perangkat jaringan putus nyambung, atau inverter frekuensi trip tanpa pesan kesalahan yang jelas. Teknisi mengganti komponen, masalah hilang beberapa hari, lalu kembali.
 
-Pada banyak kasus yang kami temui di kawasan industri Batam, penyebabnya ada di bawah tanah. Nilai tahanan grounding yang sudah berubah sejak instalasi awal, atau elektroda yang ditanam di lapisan tanah keras tanpa perhitungan. Untuk pabrik dengan mesin sensitif, pekerjaan [grounding dan penangkal petir](/elektrikal) perlu diperlakukan sebagai sistem, bukan pelengkap panel.
+Pada banyak kasus yang kami temui di kawasan industri Batam, penyebabnya ada di bawah tanah. Nilai tahanan grounding yang sudah berubah sejak instalasi awal, atau elektroda yang ditanam di lapisan tanah keras tanpa perhitungan. Untuk pabrik dengan mesin sensitif, pekerjaan [grounding dan penangkal petir](/elektrikal/) perlu diperlakukan sebagai sistem, bukan pelengkap panel.
 
 ## Fungsi grounding yang sering disamakan
 
@@ -68,7 +68,7 @@ Beberapa metode yang biasa dipakai untuk memperbaiki nilai tahanan:
 | Media konduktif | Bentonite atau gel di sekitar elektroda | Efektif di tanah keras | Perlu perawatan jangka panjang |
 | Grounding grid | Konduktor disebar horizontal di area luas | Stabil untuk beban besar | Galian luas dan biaya lebih tinggi |
 
-Pada pabrik yang lahannya sudah tertutup lantai beton, penambahan titik grounding baru membutuhkan koordinasi dengan [pekerjaan sipil](/sipil-konstruksi) untuk membuka sebagian lantai atau memanfaatkan area tanam yang tersisa.
+Pada pabrik yang lahannya sudah tertutup lantai beton, penambahan titik grounding baru membutuhkan koordinasi dengan [pekerjaan sipil](/sipil-konstruksi/) untuk membuka sebagian lantai atau memanfaatkan area tanam yang tersisa.
 
 ## Penangkal petir dan koordinasi dengan struktur
 
@@ -139,6 +139,6 @@ Hal yang layak diperiksa:
 - Pemahaman bonding antar sistem, bukan hanya penanaman rod.
 - Kepatuhan pada izin kerja dan K3 kawasan industri.
 
-Untuk proyek di [pabrik dan kawasan industri Batam](/sektor/pabrik-kawasan-industri) serta [gedung perkantoran](/sektor/gedung-perkantoran), grounding sering dikerjakan bersamaan dengan panel dan instalasi kabel. Menyatukan pekerjaan ini dalam satu jadwal mengurangi pembongkaran area yang sama dua kali.
+Untuk proyek di [pabrik dan kawasan industri Batam](/sektor/pabrik-kawasan-industri/) serta [gedung perkantoran](/sektor/gedung-perkantoran/), grounding sering dikerjakan bersamaan dengan panel dan instalasi kabel. Menyatukan pekerjaan ini dalam satu jadwal mengurangi pembongkaran area yang sama dua kali.
 
 Tim teknis kami bisa melakukan pengukuran awal dan menyusun RAB berdasarkan kondisi tanah nyata. Hubungi WhatsApp kontak proyek untuk mengatur survei.

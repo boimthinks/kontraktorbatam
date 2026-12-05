@@ -20,7 +20,7 @@ draft: false
 
 Masalah terbesar fire alarm di bangunan besar bukan soal bunyi sirine, tetapi apakah orang di ruang kontrol tahu di mana kejadiannya. Pada sistem yang hanya membagi bangunan menjadi beberapa zona, pesan di panel bisa berbunyi "zona 3" tanpa memberi petunjuk ruangan mana. Petugas harus berjalan memeriksa lorong panjang sementara pengunjung mall atau pekerja pabrik masih beraktivitas.
 
-Untuk pabrik yang beroperasi dengan banyak shift dan mall yang hampir tidak pernah kosong, keputusan memilih sistem menjadi lebih penting daripada pemilihan perangkat. Artikel ini membahas [instalasi fire alarm](/elektronik-security-system) dengan pendekatan addressable, dibandingkan conventional, serta hal yang sering terlewat saat integrasi dengan sistem lain.
+Untuk pabrik yang beroperasi dengan banyak shift dan mall yang hampir tidak pernah kosong, keputusan memilih sistem menjadi lebih penting daripada pemilihan perangkat. Artikel ini membahas [instalasi fire alarm](/elektronik-security-system/) dengan pendekatan addressable, dibandingkan conventional, serta hal yang sering terlewat saat integrasi dengan sistem lain.
 
 ## Risiko di bangunan yang tetap beroperasi
 
@@ -81,7 +81,7 @@ Fire alarm jarang berdiri sendiri. Integrasi yang umum di pabrik dan mall:
 
 Setiap integrasi perlu diuji. Kesalahan yang sering terjadi adalah urutan interlock yang tertukar, misalnya pintu akses terbuka setiap kali ada alarm palsu, atau pompa hydrant tidak berjalan saat diminta.
 
-Pekerjaan ini menuntut koordinasi dengan [instalasi mekanikal dan hydrant](/mekanikal-plumbing) serta divisi listrik. Menyatukan jadwal pengujian antar divisi lebih efisien dibanding menguji satu per satu setelah semuanya selesai.
+Pekerjaan ini menuntut koordinasi dengan [instalasi mekanikal dan hydrant](/mekanikal-plumbing/) serta divisi listrik. Menyatukan jadwal pengujian antar divisi lebih efisien dibanding menguji satu per satu setelah semuanya selesai.
 
 ## Kendala lapangan di Batam
 
@@ -137,6 +137,6 @@ Hal yang layak diperiksa sebelum menunjuk pelaksana:
 - Dokumentasi as built, termasuk alamat perangkat dan peta zona.
 - Kesediaan melakukan pemeliharaan berkala, bukan hanya instalasi.
 
-Untuk [pabrik dan kawasan industri](/sektor/pabrik-kawasan-industri) yang bekerja dengan shift, pekerjaan uji fungsi sering dilakukan di luar jam produksi. Untuk [mall dan pusat perbelanjaan](/sektor/mall-pusat-perbelanjaan), pengujian biasanya setelah mall tutup agar tidak mengganggu pengunjung. Pelaksana yang sudah biasa dengan pola ini akan lebih mudah menyusun jadwal.
+Untuk [pabrik dan kawasan industri](/sektor/pabrik-kawasan-industri/) yang bekerja dengan shift, pekerjaan uji fungsi sering dilakukan di luar jam produksi. Untuk [mall dan pusat perbelanjaan](/sektor/mall-pusat-perbelanjaan/), pengujian biasanya setelah mall tutup agar tidak mengganggu pengunjung. Pelaksana yang sudah biasa dengan pola ini akan lebih mudah menyusun jadwal.
 
 Tim teknis kami bisa memeriksa sistem eksisting dan menyusun RAB berdasarkan jumlah titik dan kebutuhan integrasi. Hubungi WhatsApp kontak proyek untuk mengatur survei.

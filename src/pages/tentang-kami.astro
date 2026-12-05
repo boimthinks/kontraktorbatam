@@ -3,6 +3,7 @@ import PageLayout from '../layouts/PageLayout.astro';
 import Icon from '../components/Icon.astro';
 import { SERVICES, SITE } from '../config/site';
 import { aboutPageSchema, breadcrumbSchema } from '../lib/schema';
+import { serviceHref } from '../lib/links';
 
 const title = 'Tentang Kontraktor Batam: Koordinasi Proyek Terpadu';
 const description =
@@ -12,11 +13,11 @@ const schema = [
   aboutPageSchema({
     name: title,
     description,
-    url: `${SITE.url}/tentang-kami`,
+    url: `${SITE.url}/tentang-kami/`,
   }),
   breadcrumbSchema([
     { name: 'Beranda', url: SITE.url },
-    { name: 'Tentang Kami', url: `${SITE.url}/tentang-kami` },
+    { name: 'Tentang Kami', url: `${SITE.url}/tentang-kami/` },
   ]),
 ];
 
@@ -183,7 +184,7 @@ const standards = [
           SERVICES.map((service, index) => (
             <a
               class="division-item"
-              href={`/${service.slug}`}
+              href={serviceHref(service.slug)}
               data-reveal
               style={`--reveal-delay: ${index * 50}ms`}
             >

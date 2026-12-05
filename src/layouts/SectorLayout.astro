@@ -10,7 +10,7 @@ import FAQ from '../components/FAQ.astro';
 import ProcessTimeline from '../components/ProcessTimeline.astro';
 import CTASection from '../components/CTASection.astro';
 import Icon from '../components/Icon.astro';
-import { serviceBySlug, sectorBySlug } from '../lib/links';
+import { serviceBySlug, sectorBySlug, sectorHref } from '../lib/links';
 import { webPageSchema, breadcrumbSchema, faqSchema } from '../lib/schema';
 
 interface Props {
@@ -19,7 +19,7 @@ interface Props {
 
 const { sector } = Astro.props;
 const { data } = sector;
-const sectorUrl = `${SITE.url}/sektor/${sector.id}`;
+const sectorUrl = `${SITE.url}${sectorHref(sector.id)}`;
 
 const services = data.services
   .map((slug) => serviceBySlug(slug))

@@ -1,5 +1,6 @@
 ---
 import Icon from './Icon.astro';
+import { serviceHref } from '../lib/links';
 
 interface Props {
   slug: string;
@@ -13,7 +14,7 @@ interface Props {
 const { slug, title, desc, icon, image, imageAlt = '' } = Astro.props;
 ---
 
-<a class:list={['service-card', 'card', { 'has-image': Boolean(image) }]} href={`/${slug}`}>
+<a class:list={['service-card', 'card', { 'has-image': Boolean(image) }]} href={serviceHref(slug)}>
   {
     image && (
       <div class="card-media">

@@ -57,6 +57,22 @@
 - Larangan bahasa: tanpa kata perantara/calo/broker, tanpa em dash, tanpa klaim angka proyek palsu.
 - Hormati `prefers-reduced-motion` untuk semua efek scroll dan three.js.
 
+### Aturan Trailing Slash (WAJIB, jangan dilanggar)
+Situs ini memakai **trailing slash** di semua URL halaman. Ini sering menjadi
+sumber kesalahan tautan internal, jadi perhatikan dengan ketat:
+
+- URL benar: `/portfolio/`, `/blog/`, `/blog/<slug>/`, `/sektor/<slug>/`, `/sipil-konstruksi/`, `/kontak/`, `/tentang-kami/`.
+- URL salah: `/portfolio`, `/blog`, `/sipil-konstruksi` (tanpa slash di akhir).
+- Pengecualian: beranda `/`, anchor `/#layanan`, dan berkas statis (`/images/x.webp`, `/favicon.svg`, `/sitemap-index.xml`).
+- Penyebab: `build.format: 'directory'`, `.htaccess` melakukan 301 dari `/path` ke `/path/`, dan canonical berakhiran `/`. Tautan tanpa slash menambah satu lompatan 301 dan membuat isi situs tidak konsisten.
+
+Cara menulis yang benar, jangan pernah menulis `href="/path"` langsung:
+- Komponen Astro: pakai helper dari `src/lib/links.ts` (`serviceHref()`, `sectorHref()`, `articleHref()`, `HREF.*`, atau `denganPath()` untuk path lain).
+- Data menu di `src/config/site.ts` (`NAV`) sudah memakai slash, jaga saat menambah item.
+- JSON-LD, canonical, breadcrumb, dan `url` schema juga wajib memakai slash.
+- Tautan markdown di artikel: tulis `[teks](/sektor/pabrik-kawasan-industri/)`, bukan tanpa slash.
+- Setelah build, wajib menjalankan `python3 _workflow/cek_trailing_slash.py`. Skrip ini gagal (exit 1) bila ada satu saja tautan internal tanpa slash. Akibatnya semua URL harus lolos sebelum deploy.
+
 ## Recent Updates & Progress
 - [x] Scaffold Astro, config, tokens, komponen, layout, script scroll.
 - [x] 6 halaman layanan, 6 halaman sektor, homepage, portfolio, tentang-kami, kontak, blog index, 404.
