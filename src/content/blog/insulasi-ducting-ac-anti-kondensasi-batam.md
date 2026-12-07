@@ -14,7 +14,7 @@ targetSectors:
   - hotel-resort-villa
   - apartemen-hunian-bertingkat
 author: "Tim Teknis Kontraktor Batam"
-pubDate: 2027-12-02
+pubDate: 2026-12-02
 draft: false
 ---
 

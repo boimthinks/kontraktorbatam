@@ -14,7 +14,7 @@ targetSectors:
   - gedung-perkantoran
   - mall-pusat-perbelanjaan
 author: "Tim Teknis Kontraktor Batam"
-pubDate: 2027-12-05
+pubDate: 2026-12-05
 draft: false
 ---
 

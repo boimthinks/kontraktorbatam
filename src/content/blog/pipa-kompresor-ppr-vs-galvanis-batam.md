@@ -13,7 +13,7 @@ secondaryService: sipil-konstruksi
 targetSectors:
   - pabrik-kawasan-industri
 author: "Tim Teknis Kontraktor Batam"
-pubDate: 2027-12-06
+pubDate: 2026-12-06
 draft: false
 ---
 

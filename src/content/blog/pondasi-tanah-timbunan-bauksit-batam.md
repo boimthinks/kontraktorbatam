@@ -14,7 +14,7 @@ targetSectors:
   - ruko-toko-komersial
   - gedung-perkantoran
 author: "Tim Teknis Kontraktor Batam"
-pubDate: 2027-12-01
+pubDate: 2026-12-01
 draft: false
 ---
 

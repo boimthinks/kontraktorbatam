@@ -14,7 +14,7 @@ targetSectors:
   - pabrik-kawasan-industri
   - gedung-perkantoran
 author: "Tim Teknis Kontraktor Batam"
-pubDate: 2027-12-04
+pubDate: 2026-12-04
 draft: false
 ---
 

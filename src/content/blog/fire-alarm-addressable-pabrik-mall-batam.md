@@ -14,7 +14,7 @@ targetSectors:
   - pabrik-kawasan-industri
   - mall-pusat-perbelanjaan
 author: "Tim Teknis Kontraktor Batam"
-pubDate: 2027-12-03
+pubDate: 2026-12-03
 draft: false
 ---
 
