@@ -135,7 +135,7 @@ Untuk memaksimalkan efek SEO dari 30 artikel di atas, terapkan pola distribusi t
 | :--- | :--- | :--- |
 | 1 | `harga-cor-beton-lantai-pabrik-batam` | draft ditulis, menunggu jadwal terbit |
 | 2 | - | belum ditulis |
-| 3 | - | belum ditulis |
+| 3 | `pondasi-mesin-pabrik-anti-getaran-batam` | draft ditulis, menunggu jadwal terbit |
 | 4 | - | belum ditulis |
 | 5 | - | belum ditulis |
 | 6 | - | belum ditulis |
@@ -149,7 +149,7 @@ Untuk memaksimalkan efek SEO dari 30 artikel di atas, terapkan pola distribusi t
 | 14 | - | belum ditulis |
 | 15 | - | belum ditulis |
 | 16 | - | belum ditulis |
-| 17 | - | belum ditulis |
+| 17 | `capacitor-bank-denda-kvarh-pabrik-batam` | draft ditulis, menunggu jadwal terbit |
 | 18 | - | belum ditulis |
 | 19 | - | belum ditulis |
 | 20 | - | belum ditulis |
@@ -158,7 +158,7 @@ Untuk memaksimalkan efek SEO dari 30 artikel di atas, terapkan pola distribusi t
 | 23 | - | belum ditulis |
 | 24 | - | belum ditulis |
 | 25 | - | belum ditulis |
-| 26 | - | belum ditulis |
+| 26 | `harga-fabrikasi-ducting-bjls-vs-pu-batam` | draft ditulis, menunggu jadwal terbit |
 | 27 | - | belum ditulis |
 | 28 | - | belum ditulis |
 | 29 | - | belum ditulis |

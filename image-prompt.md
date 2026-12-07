@@ -244,3 +244,29 @@ Dua gambar di bagian ini dipakai untuk keperluan berbagi tautan (Open Graph) dan
 **Halaman:** `/blog` (hanya untuk meta OG, tidak tampil di halaman) | **Target File:** `public/images/og/og-blog-kontraktor-batam.webp` | **Rasio:** `16:9` | **Ukuran:** `800 × 447` | **Model:** Nano Banana Pro / Agent
 
 > Medium wide eye-level shot of an Indonesian male site engineer in his thirties, Southeast Asian facial features, warm tan skin and short black hair, wearing a plain grey short-sleeve work shirt, dark trousers, safety glasses and a white hard hat, crouching slightly beside a wall-mounted chilled water pipe header in a factory utility room in Batam, writing an observation on a clipboard with a pen while checking a pressure gauge above the pipe run. Insulated pipe with clean aluminium jacketing, a small pump skid with motor coupling beside him, cable tray and ducting visible on the wall behind, one page of a printed technical checklist tucked under the clipboard clip. Cool even utility room lighting with a warm patch of daylight from an open door behind him, realistic galvanized steel sheen, matte insulation jacket texture and worn clipboard edges, shot on 35mm lens at f/4, natural color grading, candid technical documentation photography, wide safe margins on the left and right so the frame reads well when cropped for link previews, crisp depth of field.
+
+---
+
+## G. Cover Artikel Gelombang Ketiga (3)
+
+### 29. Pondasi Mesin Pabrik Anti Getaran
+
+**Halaman:** `/blog/pondasi-mesin-pabrik-anti-getaran-batam` | **Target File:** `public/images/blog/pondasi-mesin-pabrik-anti-getaran-batam.webp` | **Rasio:** `4:3` | **Model:** Nano Banana Pro / Agent
+
+> Medium wide low-angle shot of an Indonesian male construction crew in their thirties, Southeast Asian facial features, warm tan skin, black hair, wearing plain grey work shirts, knee pads and white hard hats, leveling a freshly grouted machine foundation block with a steel straight edge inside an operating factory hall in Batamindo industrial estate, Batam, while one worker pours non shrink grout under a steel base plate. Anchor bolts with templates in place, stub of conduit and a small concrete mixer nearby, protective barrier tape and a forklift path behind, stack of formwork plywood at the edge of the pit, cool industrial skylight light mixed with warm task lamps on tripods, realistic wet concrete sheen and fine grout texture, safety cones and worn epoxy floor, shot on 35mm lens, natural color grading, candid construction documentary photography, crisp depth of field.
+
+---
+
+### 30. Denda KVARH dan Capacitor Bank
+
+**Halaman:** `/blog/capacitor-bank-denda-kvarh-pabrik-batam` | **Target File:** `public/images/blog/capacitor-bank-denda-kvarh-pabrik-batam.webp` | **Rasio:** `4:3` | **Model:** Nano Banana Pro / Agent
+
+> Medium eye-level shot of an Indonesian male electrical technician in his thirties, Southeast Asian facial features, warm tan skin, short black hair, wearing a plain navy work shirt, clear safety glasses and insulated gloves, checking a clamp meter reading on a capacitor bank panel inside a factory electrical room in Tanjung Uncang, Batam. Rows of capacitor modules with detuned reactors, contactors and a power factor controller with green display, copper busbar and neatly bundled control wiring behind the open panel door, an LVMDP cabinet and cable tray in the background, cool room lighting mixed with a warm work lamp, realistic powder coated steel texture and subtle dust on the panel top, shot on 35mm lens, natural color grading, candid electrical panel documentation photography, crisp depth of field.
+
+---
+
+### 31. Harga Fabrikasi Ducting BJLS vs PU
+
+**Halaman:** `/blog/harga-fabrikasi-ducting-bjls-vs-pu-batam` | **Target File:** `public/images/blog/harga-fabrikasi-ducting-bjls-vs-pu-batam.webp` | **Rasio:** `4:3` | **Model:** Nano Banana Pro / Agent
+
+> Medium wide shot of an Indonesian male sheet metal fabricator in his thirties, Southeast Asian facial features, warm tan skin, short black hair, wearing a plain grey work shirt, leather gloves and clear safety glasses, measuring a rectangular galvanized BJLS duct section against a polyurethane panel on a fabrication bench in a Batam ducting workshop. Hand seamer, TDF flanging tool, cleats and a roll of aluminium foil tape on the bench, a finished elbow and a straight duct stack behind, bright daylight through the open workshop door with fine dust in the air, cool metal sheen and faint oil marks on the galvanized surface, shot on 35mm lens, natural color grading, candid industrial fabrication photography, crisp depth of field.
