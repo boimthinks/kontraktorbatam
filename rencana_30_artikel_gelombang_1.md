@@ -2,6 +2,11 @@
 
 Dokumen ini berisi rencana strategis produksi **30 artikel non-komoditas** (5 artikel untuk masing-masing dari 6 pilar layanan utama) sebagai fondasi trafik organik tahap awal.
 
+**Catatan revisi:** ditambah **Klaster 7 (nomor 31 sampai 33)** untuk keyword komersial CCTV
+yang diminta pemilik, sehingga total rencana menjadi **33 artikel**. Tiga artikel itu
+berada di luar pembagian 5 per pilar dan sengaja berdiri sendiri karena intent-nya
+pencarian jasa pemasangan, bukan penjelasan teknis seperti artikel nomor 22.
+
 ## Prinsip Penulisan E-E-A-T & Non-Komoditas
 
 Agar artikel tidak mudah tergantikan oleh ringkasan AI umum (*AI Overviews*) dan mampu membangun kepercayaan tim *Purchasing*, *Facility Manager*, serta pemilik properti di Batam, setiap artikel wajib menerapkan aturan berikut:
@@ -88,6 +93,23 @@ Agar artikel tidak mudah tergantikan oleh ringkasan AI umum (*AI Overviews*) dan
 
 ---
 
+## Klaster 7: Tambahan Keyword CCTV (`/elektronik-security-system`)
+
+Tiga keyword ini sengaja dipisah menjadi artikel sendiri karena intent-nya komersial
+langsung ("pasang", "jasa pasang", "jasa pemasangan"). Artikel nomor 22 tetap fokus
+ke sistem IP camera + access control skala kawasan industri, sedangkan tiga artikel
+di bawah menyasar pencarian jasa pemasangan CCTV rumahan, ruko, kantor, dan gedung
+kecil. Jangan menulis ketiganya dalam satu giliran. Ketiganya bukan duplikat karena
+sudut pandang, kata kunci utama, dan tautan sektornya berbeda.
+
+| No | Judul Artikel SEO-Friendly | Target Keyword Utama | Sudut Pandang E-E-A-T & Konteks Batam | Internal Link Pilar Layanan | Internal Link Pilar Sektor |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| 31 | **Pasang CCTV Batam: Titik Pantau, Kamera, dan Biaya** | pasang cctv batam | Panduan memilih resolusi, lensa, dan jarak pandang kamera untuk ruko dan rumah di Batam, penentuan titik pantau pada pintu, jalur kasir, dan halaman, serta rincian variabel biaya tanpa janji angka palsu. | `/elektronik-security-system`<br>`/elektrikal` | `/sektor/ruko-toko-komersial`<br>`/sektor/apartemen-hunian-bertingkat` |
+| 32 | **Jasa Pemasangan CCTV Batam dari Survei sampai Uji Gambar** | jasa pemasangan cctv batam | Tahapan kerja yang bisa diperiksa pembeli, mulai survei titik, jalur kabel dan konduit, penempatan NVR dan penyimpanan, pengaturan akses jarak jauh, sampai uji gambar siang dan malam hari dengan dokumentasi. | `/elektronik-security-system` | `/sektor/gedung-perkantoran`<br>`/sektor/ruko-toko-komersial` |
+| 33 | **Jasa Pasang CCTV Batam dan Perawatan Agar Rekaman Aman** | jasa pasang cctv batam | Hal yang sering terlewat setelah instalasi terpasang: umur pakai hard disk NVR di suhu ruang Batam, pembersihan lensa dan dome yang berembun, pengecekan backup rekaman, serta penanganan kabel luar yang dimakan cuaca pesisir. | `/elektronik-security-system`<br>`/elektrikal` | `/sektor/hotel-resort-villa`<br>`/sektor/mall-pusat-perbelanjaan` |
+
+---
+
 ## Panduan Teknis Implementasi Internal Link di AstroJS
 
 Untuk memaksimalkan efek SEO dari 30 artikel di atas, terapkan pola distribusi tautan berikut di dalam template `BlogLayout.astro`:
@@ -141,5 +163,8 @@ Untuk memaksimalkan efek SEO dari 30 artikel di atas, terapkan pola distribusi t
 | 28 | - | belum ditulis |
 | 29 | - | belum ditulis |
 | 30 | - | belum ditulis |
+| 31 | - | belum ditulis |
+| 32 | - | belum ditulis |
+| 33 | - | belum ditulis |
 
 Catatan: artikel baru boleh diubah menjadi terbit lewat `python3 _workflow/terbit.py terbit --id 16 --slug <slug>`, satu artikel per hari, dengan tanggal terbit = tanggal perintah.

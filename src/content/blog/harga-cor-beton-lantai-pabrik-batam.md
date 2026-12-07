@@ -13,8 +13,8 @@ secondaryService: mekanikal-plumbing
 targetSectors:
   - pabrik-kawasan-industri
 author: "Tim Teknis Kontraktor Batam"
-pubDate: 2026-12-06
-draft: true
+pubDate: 2026-12-07
+draft: false
 ---
 
 Lantai pabrik dan gudang bukan sekadar permukaan untuk berjalan. Di atasnya ada forklift, rak berat, palet, dan kadang kendaraan operasional. Karena itu harga cor beton lantai tidak bisa disamakan dengan harga cor lantai rumah.
