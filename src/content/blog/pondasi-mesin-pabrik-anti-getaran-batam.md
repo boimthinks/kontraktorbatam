@@ -14,7 +14,7 @@ targetSectors:
   - pabrik-kawasan-industri
 author: "Tim Teknis Kontraktor Batam"
 pubDate: 2026-12-08
-draft: true
+draft: false
 ---
 
 Baut base plate yang longgar berulang biasanya bukan masalah baut. Pada mesin produksi, keluhan itu sering berakhir pada pondasi yang tidak pernah dirancang untuk beban dinamis. Teknisi mengencangkan baut, mesin berjalan normal beberapa minggu, lalu getaran yang sama mengendurkan kembali.
