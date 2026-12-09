@@ -14,8 +14,8 @@ targetSectors:
   - pabrik-kawasan-industri
   - gedung-perkantoran
 author: "Tim Teknis Kontraktor Batam"
-pubDate: 2026-12-10
-draft: true
+pubDate: 2026-12-09
+draft: false
 ---
 
 Pertanyaan harga ducting hampir selalu datang dalam bentuk satu angka per meter. Masalahnya, pekerjaan ducting tidak dijual seperti kabel yang bisa diukur lurus. Satu meter ducting berukuran 400 x 400 mm punya luas selimut empat kali lebih besar daripada ducting 200 x 200 mm, padahal panjangnya sama.

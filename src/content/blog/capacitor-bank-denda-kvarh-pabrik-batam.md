@@ -15,7 +15,7 @@ targetSectors:
   - mall-pusat-perbelanjaan
 author: "Tim Teknis Kontraktor Batam"
 pubDate: 2026-12-09
-draft: true
+draft: false
 ---
 
 Tagihan listrik pabrik yang naik padahal jam produksi dan hasil tidak berubah biasanya membuat tim keuangan mengecek meter. Sebagian besar kasus yang kami tangani di Batam tidak sampai ke meter. Angkanya ada di komponen denda faktor daya, dan selama ini dibaca sebagai bagian dari tagihan biasa.

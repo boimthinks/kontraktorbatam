@@ -140,19 +140,19 @@ Untuk memaksimalkan efek SEO dari 30 artikel di atas, terapkan pola distribusi t
 | 5 | - | belum ditulis |
 | 6 | - | belum ditulis |
 | 7 | - | belum ditulis |
-| 8 | - | belum ditulis |
+| 8 | `instalasi-pipa-hydrant-sprinkler-gedung-batam` | draft ditulis, menunggu jadwal terbit |
 | 9 | - | belum ditulis |
 | 10 | - | belum ditulis |
 | 11 | - | belum ditulis |
 | 12 | - | belum ditulis |
-| 13 | - | belum ditulis |
+| 13 | `biaya-pasang-ac-split-duct-cassette-ruko-batam` | draft ditulis, menunggu jadwal terbit |
 | 14 | - | belum ditulis |
 | 15 | - | belum ditulis |
 | 16 | - | belum ditulis |
 | 17 | `capacitor-bank-denda-kvarh-pabrik-batam` | draft ditulis, menunggu jadwal terbit |
 | 18 | - | belum ditulis |
 | 19 | - | belum ditulis |
-| 20 | - | belum ditulis |
+| 20 | `biaya-rewiring-grup-mcb-ruko-komersial-batam` | draft ditulis, menunggu jadwal terbit |
 | 21 | - | belum ditulis |
 | 22 | - | belum ditulis |
 | 23 | - | belum ditulis |
