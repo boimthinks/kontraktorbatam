@@ -15,8 +15,8 @@ targetSectors:
   - pabrik-kawasan-industri
   - gedung-perkantoran
 author: "Tim Teknis Kontraktor Batam"
-pubDate: 2026-12-10
-draft: true
+pubDate: 2026-12-11
+draft: false
 ---
 
 Sistem hydrant di banyak gedung Batam berdiri lengkap: pilar di halaman, box di koridor, pompa di rumah pompa. Yang jarang diperiksa adalah apakah air benar-benar sampai ke titik terjauh dengan tekanan yang cukup saat katup dibuka. Pemeriksaan baru dilakukan ketika pengelola kawasan menggelar inspeksi, saat perpanjangan asuransi, atau setelah ada kejadian.
