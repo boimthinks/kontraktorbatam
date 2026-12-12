@@ -15,8 +15,8 @@ targetSectors:
   - ruko-toko-komersial
   - gedung-perkantoran
 author: "Tim Teknis Kontraktor Batam"
-pubDate: 2026-12-11
-draft: true
+pubDate: 2026-12-12
+draft: false
 ---
 
 Pemilik ruko di Batam biasanya memulai dari satu pertanyaan sederhana: berapa biaya pasang AC untuk tiga lantai. Jawaban yang datang sering berupa harga unit per buah, lalu ditambah ongkos pasang. Angka itu terlihat rapi sampai pekerjaan berjalan dan muncul tagihan tambahan untuk pipa, kabel, bongkar plafon, dan perbaikan plafon yang basah.

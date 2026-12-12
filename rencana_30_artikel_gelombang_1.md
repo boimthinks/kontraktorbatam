@@ -137,21 +137,21 @@ Untuk memaksimalkan efek SEO dari 30 artikel di atas, terapkan pola distribusi t
 | 2 | - | belum ditulis |
 | 3 | `pondasi-mesin-pabrik-anti-getaran-batam` | draft ditulis, menunggu jadwal terbit |
 | 4 | - | belum ditulis |
-| 5 | - | belum ditulis |
+| 5 | `dak-beton-bocor-bangunan-pesisir-batam` | draft ditulis, menunggu jadwal terbit |
 | 6 | - | belum ditulis |
 | 7 | - | belum ditulis |
 | 8 | `instalasi-pipa-hydrant-sprinkler-gedung-batam` | draft ditulis, menunggu jadwal terbit |
-| 9 | - | belum ditulis |
+| 9 | `grease-trap-restoran-mall-hotel-batam` | draft ditulis, menunggu jadwal terbit |
 | 10 | - | belum ditulis |
 | 11 | - | belum ditulis |
-| 12 | - | belum ditulis |
+| 12 | `ventilasi-ruang-produksi-pabrik-panas-batam` | draft ditulis, menunggu jadwal terbit |
 | 13 | `biaya-pasang-ac-split-duct-cassette-ruko-batam` | draft ditulis, menunggu jadwal terbit |
 | 14 | - | belum ditulis |
 | 15 | - | belum ditulis |
 | 16 | - | belum ditulis |
 | 17 | `capacitor-bank-denda-kvarh-pabrik-batam` | draft ditulis, menunggu jadwal terbit |
 | 18 | - | belum ditulis |
-| 19 | - | belum ditulis |
+| 19 | `audit-thermography-panel-listrik-batam` | draft ditulis, menunggu jadwal terbit |
 | 20 | `biaya-rewiring-grup-mcb-ruko-komersial-batam` | draft ditulis, menunggu jadwal terbit |
 | 21 | - | belum ditulis |
 | 22 | - | belum ditulis |
