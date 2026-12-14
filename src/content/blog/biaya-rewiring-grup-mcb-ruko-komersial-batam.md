@@ -15,8 +15,8 @@ targetSectors:
   - ruko-toko-komersial
   - apartemen-hunian-bertingkat
 author: "Tim Teknis Kontraktor Batam"
-pubDate: 2026-12-12
-draft: true
+pubDate: 2026-12-14
+draft: false
 ---
 
 MCB di ruko komersial sering jadi tersangka utama saat listrik jeglek. Pengelola mengganti MCB dengan ukuran lebih besar, masalahnya hilang beberapa hari, lalu muncul lagi dengan gejala berbeda: kabel di plafon terasa hangat, stopkontak menghitam, atau lampu meredup setiap kali kompresor AC start.
