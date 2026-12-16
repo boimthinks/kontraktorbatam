@@ -148,7 +148,7 @@ Untuk memaksimalkan efek SEO dari 30 artikel di atas, terapkan pola distribusi t
 | 13 | `biaya-pasang-ac-split-duct-cassette-ruko-batam` | draft ditulis, menunggu jadwal terbit |
 | 14 | - | belum ditulis |
 | 15 | - | belum ditulis |
-| 16 | - | belum ditulis |
+| 16 | `perakitan-panel-lvmdp-sub-panel-pabrik-batam` | draft ditulis, menunggu jadwal terbit |
 | 17 | `capacitor-bank-denda-kvarh-pabrik-batam` | draft ditulis, menunggu jadwal terbit |
 | 18 | - | belum ditulis |
 | 19 | `audit-thermography-panel-listrik-batam` | draft ditulis, menunggu jadwal terbit |
@@ -159,11 +159,11 @@ Untuk memaksimalkan efek SEO dari 30 artikel di atas, terapkan pola distribusi t
 | 24 | - | belum ditulis |
 | 25 | - | belum ditulis |
 | 26 | `harga-fabrikasi-ducting-bjls-vs-pu-batam` | draft ditulis, menunggu jadwal terbit |
-| 27 | - | belum ditulis |
+| 27 | `kitchen-exhaust-hood-ducting-restoran-batam` | draft ditulis, menunggu jadwal terbit |
 | 28 | - | belum ditulis |
 | 29 | - | belum ditulis |
 | 30 | - | belum ditulis |
-| 31 | - | belum ditulis |
+| 31 | `pasang-cctv-batam-titik-pantau-kamera` | draft ditulis, menunggu jadwal terbit |
 | 32 | - | belum ditulis |
 | 33 | - | belum ditulis |
 
