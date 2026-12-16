@@ -15,8 +15,8 @@ targetSectors:
   - ruko-toko-komersial
   - gedung-perkantoran
 author: "Tim Teknis Kontraktor Batam"
-pubDate: 2026-12-13
-draft: true
+pubDate: 2026-12-16
+draft: false
 ---
 
 Ruko dua lantai di kawasan Baloi, Tiban, atau Batam Center yang ingin dinaikkan menjadi tiga lantai biasanya dimulai dari percakapan dengan tukang langganan. Denah dibuat, harga borongan disepakati, lalu pekerjaan dibuka dari bongkar atap. Yang jarang diperiksa lebih dulu justru kolom dan pondasi yang berdiri sejak ruko itu dibangun.
