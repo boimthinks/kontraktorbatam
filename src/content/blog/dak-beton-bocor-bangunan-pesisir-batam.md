@@ -15,8 +15,8 @@ targetSectors:
   - hotel-resort-villa
   - apartemen-hunian-bertingkat
 author: "Tim Teknis Kontraktor Batam"
-pubDate: 2026-12-14
-draft: true
+pubDate: 2026-12-17
+draft: false
 ---
 
 Dak beton yang bocor hampir selalu disalahkan pada membran waterproofing yang dianggap gagal. Pemilik bangunan lalu memanggil tukang untuk menambah lapisan cat pelapis di atas dak, dan kebocoran berhenti beberapa bulan sebelum muncul lagi di titik yang bergeser.
