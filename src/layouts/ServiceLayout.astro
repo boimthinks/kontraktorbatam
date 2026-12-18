@@ -11,7 +11,7 @@ import ProcessTimeline from '../components/ProcessTimeline.astro';
 import CTASection from '../components/CTASection.astro';
 import Icon from '../components/Icon.astro';
 import { serviceBySlug, serviceHref } from '../lib/links';
-import { serviceSchema, breadcrumbSchema, faqSchema } from '../lib/schema';
+import { serviceSchema, breadcrumbSchema } from '../lib/schema';
 
 interface Props {
   service: CollectionEntry<'services'>;
@@ -47,7 +47,6 @@ const schema = [
     { name: 'Layanan', url: `${SITE.url}/#layanan` },
     { name: data.title, url: serviceUrl },
   ]),
-  ...(data.faq.length > 0 ? [faqSchema(data.faq)] : []),
 ];
 ---
 

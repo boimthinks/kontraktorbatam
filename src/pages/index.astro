@@ -11,7 +11,6 @@ import FAQ from '../components/FAQ.astro';
 import CTASection from '../components/CTASection.astro';
 import Icon from '../components/Icon.astro';
 import { SERVICES, SECTORS, SITE } from '../config/site';
-import { faqSchema } from '../lib/schema';
 import { HREF } from '../lib/links';
 
 const faqs = [
@@ -60,7 +59,6 @@ const description =
   imageWidth={800}
   imageHeight={447}
   includeWebsiteSchema
-  jsonLd={[faqSchema(faqs)]}
 >
   <ThreeHero />
   <StatsStrip />

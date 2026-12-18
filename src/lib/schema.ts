@@ -152,21 +152,6 @@ export function breadcrumbSchema(items: { name: string; url: string }[]) {  retu
   };
 }
 
-export function faqSchema(faqs: { q: string; a: string }[]) {
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: faqs.map((faq) => ({
-      '@type': 'Question',
-      name: faq.q,
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: faq.a,
-      },
-    })),
-  };
-}
-
 export function articleSchema(input: {
   title: string;
   description: string;

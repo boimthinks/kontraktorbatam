@@ -92,15 +92,20 @@ const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComp
           yang disimpan di server website.
         </p>
 
-        <form class="contact-form" data-wa-form>
+        <form
+          class="contact-form"
+          data-wa-form
+          toolname="kirimPermintaanKonsultasiProyek"
+          tooldescription="Kirim permintaan konsultasi proyek ke Kontraktor Batam: isi nama, nomor WhatsApp, jenis bangunan, layanan, dan lokasi agar tim menghubungi kembali."
+        >
           <div class="field-row">
             <label class="field">
               <span>Nama</span>
-              <input type="text" name="nama" required autocomplete="name" placeholder="Nama Anda" />
+              <input type="text" name="nama" required autocomplete="name" placeholder="Nama Anda" toolparamdescription="Nama pemohon yang akan dihubungi tim." />
             </label>
             <label class="field">
               <span>Perusahaan</span>
-              <input type="text" name="perusahaan" autocomplete="organization" placeholder="Opsional" />
+              <input type="text" name="perusahaan" autocomplete="organization" placeholder="Opsional" toolparamdescription="Nama perusahaan atau instansi pemohon, boleh dikosongkan." />
             </label>
           </div>
 
@@ -114,11 +119,12 @@ const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComp
                 autocomplete="tel"
                 inputmode="tel"
                 placeholder="08xxxxxxxxxx"
+                toolparamdescription="Nomor WhatsApp aktif pemohon untuk konfirmasi survei atau RAB."
               />
             </label>
             <label class="field">
               <span>Jenis bangunan</span>
-              <select name="bangunan" required>
+              <select name="bangunan" required toolparamdescription="Jenis bangunan proyek, misalnya pabrik, perkantoran, mall, apartemen, ruko, atau hotel.">
                 <option value="">Pilih jenis</option>
                 <option>Pabrik / kawasan industri</option>
                 <option>Gedung perkantoran</option>
@@ -134,7 +140,7 @@ const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComp
           <div class="field-row">
             <label class="field">
               <span>Layanan</span>
-              <select name="layanan" required>
+              <select name="layanan" required toolparamdescription="Layanan konstruksi yang diminta, misalnya renovasi, bangun baru, atau sipil.">
                 <option value="">Pilih layanan</option>
                 {SERVICES.map((service) => (
                   <option>{service.title}</option>
@@ -145,7 +151,7 @@ const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComp
             </label>
             <label class="field">
               <span>Lokasi</span>
-              <input type="text" name="lokasi" required placeholder="Contoh: Batam Center" />
+              <input type="text" name="lokasi" required placeholder="Contoh: Batam Center" toolparamdescription="Lokasi proyek di Kota Batam, misalnya nama kawasan atau kecamatan." />
             </label>
           </div>
 
@@ -156,6 +162,7 @@ const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComp
               rows="4"
               required
               placeholder="Jelaskan kondisi bangunan, pekerjaan yang diinginkan, dan target waktu."
+              toolparamdescription="Uraian kebutuhan proyek: kondisi bangunan, lingkup pekerjaan yang diinginkan, dan target waktu."
             ></textarea>
           </label>
 
@@ -197,6 +204,17 @@ const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComp
     var url =
       'https://wa.me/6281373703639?text=' + encodeURIComponent(lines.join('\n'));
     window.open(url, '_blank', 'noopener');
+
+    // WebMCP: bila submit dipicu agen, kembalikan hasil terstruktur.
+    // Fallback aman: browser tanpa dukungan mengabaikan cabang ini.
+    if (event.agentInvoked && typeof event.respondWith === 'function') {
+      event.respondWith(
+        Promise.resolve({
+          status: 'ok',
+          pesan: 'Pesan konsultasi proyek sudah disiapkan dan dibuka di WhatsApp.',
+        })
+      );
+    }
   });
 </script>
 
