@@ -70,6 +70,13 @@ Yang perlu dihindari adalah mengarahkan udara dingin langsung ke tubuh pekerja d
 
 Untuk area dengan pekerja yang berpindah-pindah, spot cooling kurang tepat. Area seperti ini lebih cocok mendapat ventilasi umum yang merata.
 
+| Sistem | Fungsi | Cocok untuk | Catatan |
+|---|---|---|---|
+| Exhaust dinding | Membuang udara dari ruang secara umum | Ruang produksi umum | Tidak cukup untuk asap solder, uap kimia ringan, atau debu halus |
+| Hood hisap | Menarik udara langsung dari sumber panas atau asap | Area dengan asap atau debu dari proses | Menangkap asap sebelum menyebar ke ruang |
+| Exhaust atap | Membuang panas yang cenderung naik | Area panas tinggi tanpa asap | Dikombinasikan dengan pemasukan udara di ketinggian pekerja |
+| Spot cooling | Mendinginkan titik kerja terbatas | Beberapa titik kerja yang menuntut suhu lebih rendah | Kurang tepat untuk pekerja yang berpindah-pindah |
+
 ## Pengaruh kelembapan dan produk
 
 Di Batam, kelembapan udara tinggi sepanjang tahun. Ventilasi yang berlebihan bisa memasukkan udara lembap dalam jumlah besar, dan itu berbahaya untuk produk tertentu.
@@ -109,3 +116,25 @@ Panas di ruang produksi bukan hal yang harus diterima sebagai konsekuensi bekerj
 Sistem ventilasi yang tepat tidak selalu berarti pendingin udara mahal. Seringkali yang dibutuhkan hanya jalur masuk udara yang benar dan exhaust yang dibersihkan secara berkala.
 
 Kalau ruang produksi pabrik Anda di Batam terasa panas dan keluhan pekerja meningkat, tim Kontraktor Batam bisa menghitung ulang kebutuhan pergantian udara serta menata jalur distribusinya. Lingkup pekerjaan ada di halaman [HVAC dan tata udara](/hvac-air-conditioning/) dan [fabrikasi ducting](/fabrikasi-ducting/).
+
+## Pertanyaan yang Sering Diajukan Seputar Ventilasi Ruang Produksi Pabrik
+
+### Berapa kali pergantian udara per jam untuk ruang produksi?
+
+Patokan awal yang lazim dipakai adalah enam sampai sepuluh kali per jam untuk ruang produksi biasa. Untuk area dengan sumber panas kuat seperti dapur industri atau area peleburan, angkanya jauh lebih tinggi. Angka ini bukan patokan mutlak dan perlu disesuaikan dengan jumlah mesin serta proses panas di ruang tersebut.
+
+### Kenapa kipas angin besar tidak menurunkan suhu ruang produksi?
+
+Karena kipas tanpa jalur keluar hanya mengaduk udara panas tanpa membuangnya. Pekerja merasa ada angin, tetapi suhu ruangan tidak turun. Diperlukan exhaust untuk membuang udara panas dan jalur pemasukan udara yang benar.
+
+### Di mana sebaiknya pemasukan udara ditempatkan?
+
+Di sisi yang berlawanan dengan exhaust, pada ketinggian yang memungkinkan udara mengalir melewati area kerja. Untuk ruang produksi beratap tinggi, pola yang bekerja baik adalah udara masuk di ketinggian pekerja, mengalir melewati area mesin, lalu keluar lewat exhaust di dekat atap.
+
+### Apakah ventilasi berlebihan bisa bermasalah di Batam?
+
+Bisa. Kelembapan udara di Batam tinggi sepanjang tahun, sehingga ventilasi berlebihan dapat memasukkan udara lembap dalam jumlah besar. Pabrik yang memproduksi komponen logam, elektronik, atau bahan sensitif kelembapan perlu menyeimbangkan pergantian udara dengan pengendalian kelembapan.
+
+### Seberapa sering exhaust perlu dibersihkan?
+
+Untuk pabrik dengan debu produksi, pembersihan kisi sebaiknya setiap bulan. Untuk area bersih, pemeriksaan tiga bulanan biasanya cukup. Pada exhaust bertipe belt, sabuk penggerak juga perlu diperiksa karena sabuk yang kendor membuat putaran lebih lambat dan kapasitas turun.

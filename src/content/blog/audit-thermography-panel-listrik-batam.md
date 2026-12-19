@@ -61,6 +61,14 @@ Yang perlu perhatian adalah perbedaan suhu yang besar antara satu sambungan dan 
 
 Yang juga perlu diperhatikan adalah pola. Titik panas tunggal biasanya karena sambungan kendor. Titik panas di seluruh fasa pada satu breaker menandakan breaker bekerja mendekati kapasitasnya.
 
+| Titik yang diperiksa | Penyebab umum | Tindak lanjut |
+|---|---|---|
+| Terminal kabel di breaker | Kabel tidak dikencangkan dengan torsi sesuai lalu longgar karena getaran dan siklus panas dingin | Kencangkan dengan torsi sesuai lalu ukur ulang |
+| Sambungan busbar | Lapisan oksida atau tidak dibersihkan sebelum dibaut membuat tahanan lebih tinggi | Potong kabel yang menghitam sampai bagian bersih lalu pasang kembali dengan terminal baru |
+| Terminal netral | Netral jarang diperiksa padahal arus netral bisa cukup besar saat beban tidak seimbang | Periksa saat panel menanggung beban |
+| Sambungan kabel paralel | Satu kabel longgar sehingga kabel lain menanggung arus lebih besar | Periksa seluruh kelompok kabel paralel |
+| Breaker yang bekerja dekat kapasitas | Titik panas muncul di seluruh fasa pada satu breaker | Ganti breaker bila panas tetap setelah sambungan benar |
+
 ## Tindakan setelah temuan
 
 Temuan audit sebaiknya tidak langsung ditindaklanjuti dengan mengganti komponen. Langkah pertama adalah mengencangkan sambungan dengan torsi sesuai, lalu mengukur ulang.
@@ -104,3 +112,25 @@ Titik panas yang terdeteksi lebih awal bisa diperbaiki dengan mengencangkan baut
 Selisih biaya antara keduanya jauh. Karena itu, audit thermography lebih tepat dipandang sebagai pencegahan, bukan pengeluaran tambahan.
 
 Kalau gedung Anda di Batam sudah beroperasi beberapa tahun tanpa pemeriksaan panel, tim Kontraktor Batam bisa melakukan audit thermography untuk memetakan titik panas sebelum menjadi gangguan. Lingkup pekerjaan ada di halaman [elektrikal](/elektrikal/). Untuk gedung bertingkat, lihat [sektor apartemen dan hunian bertingkat](/sektor/apartemen-hunian-bertingkat/).
+
+## Pertanyaan yang Sering Diajukan Seputar Audit Thermography Panel Listrik
+
+### Kapan waktu terbaik melakukan audit thermography?
+
+Saat panel sedang menanggung beban, bukan saat gedung kosong. Untuk gedung perkantoran, waktu yang tepat adalah tengah hari kerja ketika beban pendingin dan peralatan kantor mencapai puncak. Untuk apartemen, waktu yang tepat adalah malam hari ketika beban penghuni mencapai puncak.
+
+### Apakah audit thermography menggantikan MCB dan fuse?
+
+Tidak. MCB dan fuse melindungi dari arus lebih, tetapi tidak mendeteksi sambungan yang kendor. Audit thermography melengkapi pengaman yang sudah ada, bukan menggantikannya.
+
+### Seberapa sering audit sebaiknya dilakukan?
+
+Untuk gedung perkantoran dan apartemen, audit tahunan biasanya memadai. Untuk pabrik dengan beban besar dan mesin yang beroperasi terus, audit sebaiknya dua kali setahun. Untuk gedung yang baru selesai dibangun atau renovasi, audit dilakukan tiga sampai enam bulan setelah beroperasi. Frekuensi ditingkatkan setelah kejadian seperti korsleting, banjir yang mencapai panel, atau penambahan beban besar.
+
+### Bagaimana membaca titik panas tanpa berlebihan menafsirkan?
+
+Perbandingan antar sambungan lebih bermakna daripada angka suhu mutlak, karena suhu sekitar panel mempengaruhi semua pembacaan. Titik panas tunggal biasanya karena sambungan kendor, sedangkan titik panas di seluruh fasa pada satu breaker menandakan breaker bekerja mendekati kapasitasnya.
+
+### Apa yang perlu disiapkan sebelum audit?
+
+Gambar jalur panel, daftar beban per grup, dan catatan pekerjaan listrik terakhir. Untuk gedung dengan banyak panel tersebar di beberapa lantai, siapkan akses ke setiap ruang panel agar tidak ada yang terlewat.

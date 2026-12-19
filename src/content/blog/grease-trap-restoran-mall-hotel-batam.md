@@ -87,6 +87,13 @@ Kesalahan ketiga adalah menutup bak dengan plat yang dilas permanen. Bak yang ti
 
 Kesalahan keempat adalah menyambungkan air hujan atau air cuci lantai ke bak. Air dalam jumlah besar akan mengaduk lemak yang sudah mengapung dan mendorongnya keluar.
 
+| Kesalahan pemasangan | Akibat | Perbaikan yang dianjurkan |
+|---|---|---|
+| Pipa keluar di posisi yang salah | Air tidak melewati seluruh panjang bak sebelum keluar | Letakkan pipa keluar di sisi berlawanan pipa masuk dan di kedalaman yang cukup |
+| Tidak memasang baffle | Lemak ikut terbawa dan bak hanya menjadi tempat air lewat | Pasang baffle untuk memperlambat aliran dan menahan lemak |
+| Bak ditutup plat yang dilas permanen | Bak tidak bisa dibuka sehingga tidak bisa dirawat | Gunakan tutup yang mudah dibuka dan terjangkau selang sedot |
+| Air hujan atau air cuci lantai disambungkan ke bak | Air dalam jumlah besar mengaduk lemak yang mengapung dan mendorongnya keluar | Pisahkan air hujan dan air cuci lantai dari bak penangkap lemak |
+
 ## Untuk hotel dan restoran dalam gedung
 
 Hotel memiliki dua sumber lemak yang berbeda, yaitu dapur utama dan dapur sarapan. Keduanya sebaiknya memiliki jalur sendiri menuju bak, atau setidaknya bertemu di titik yang dekat dengan bak.
@@ -110,3 +117,25 @@ Grease trap bukan peralatan yang dipasang lalu dilupakan. Ia bekerja karena dira
 Restoran yang salurannya lancar bertahun-tahun bukan yang baknya paling besar, melainkan yang pengurasannya terjadwal dan jalur pipanya dibuat sederhana.
 
 Kalau Anda mengelola restoran, kafe, atau dapur hotel di Batam dan saluran dapur mulai melambat, tim Kontraktor Batam bisa memeriksa kapasitas grease trap serta jalur pipanya. Lingkup pekerjaan ada di halaman [mekanikal dan plumbing](/mekanikal-plumbing/). Untuk kebutuhan saluran gedung secara keseluruhan, lihat [instalasi pipa hydrant dan sprinkler gedung Batam](/blog/instalasi-pipa-hydrant-sprinkler-gedung-batam/).
+
+## Pertanyaan yang Sering Diajukan Seputar Grease Trap Restoran dan Hotel
+
+### Kenapa grease trap sering tersumbat lagi setelah dikuras?
+
+Karena yang diperiksa biasanya hanya pipa, sedangkan kapasitas bak, cara pemasangan, dan jadwal pengurasan jarang ditinjau. Bak yang terlalu kecil untuk beban dapur atau tanpa baffle akan membuat lemak lolos ke saluran meski sudah dikuras.
+
+### Bagaimana menghitung kapasitas grease trap?
+
+Dari peralatan yang membuang air ke saluran, bukan dari luas dapur. Data yang perlu dicatat adalah wastafel cuci piring, sink pencuci gelas, mesin pencuci piring, dan bak cuci tangan. Mesin pencuci piring sering menjadi penyebab beban puncak, dan dapur hotel yang melayani sarapan serta makan malam memiliki beban puncak dua kali sehari.
+
+### Kapan bak penangkap lemak perlu dikuras?
+
+Untuk dapur bervolume tinggi, bak diperiksa setiap minggu dan dikuras setiap dua sampai empat minggu. Untuk dapur kecil, pengurasan bulanan biasanya cukup. Yang lebih penting adalah memeriksa lapisan lemak di bak, karena bila lapisan lemak sudah mencapai sepertiga kedalaman bak, pengurasan tidak bisa ditunda.
+
+### Kenapa bau lemak muncul lagi di dapur?
+
+Bak yang tertutup rapat tanpa ventilasi mengumpulkan gas, lalu gas keluar lewat floor drain terdekat saat tekanan berubah. Ventilasi bak sebaiknya diarahkan ke luar bangunan, dan lemak yang mengendap terlalu lama juga terurai menghasilkan gas yang lebih menyengat.
+
+### Apakah grease trap perlu baffle?
+
+Ya. Baffle memperlambat aliran dan mencegah lemak ikut terbawa keluar. Tanpa baffle, bak hanya menjadi tempat air lewat dan lemak tetap masuk ke saluran.
