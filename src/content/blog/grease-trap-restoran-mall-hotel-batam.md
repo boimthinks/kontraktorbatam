@@ -15,8 +15,8 @@ targetSectors:
   - mall-pusat-perbelanjaan
   - hotel-resort-villa
 author: "Tim Teknis Kontraktor Batam"
-pubDate: 2026-12-15
-draft: true
+pubDate: 2026-12-20
+draft: false
 ---
 
 Restoran di dalam mall dan hotel di Batam hampir selalu memiliki grease trap, tetapi tidak semuanya bekerja. Gejalanya khas: wastafel cuci piring melambat, air naik di floor drain dapur saat jam sibuk, dan bau lemak muncul di area service.
