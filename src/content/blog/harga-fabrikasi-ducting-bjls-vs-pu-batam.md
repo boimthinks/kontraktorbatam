@@ -15,6 +15,7 @@ targetSectors:
   - gedung-perkantoran
 author: "Tim Teknis Kontraktor Batam"
 pubDate: 2026-12-09
+updatedDate: 2026-12-19
 draft: false
 ---
 
@@ -115,6 +116,28 @@ Susunan komponen yang paling mempengaruhi total pekerjaan:
 - Uji debit udara dan dokumentasi hasil.
 
 Penawaran yang memisahkan komponen ini lebih mudah dievaluasi, termasuk saat membandingkan antara BJLS dan PU untuk jalur yang sama.
+
+## Pertanyaan yang sering muncul
+
+### Kenapa harga ducting tidak bisa dibandingkan per meter lari
+
+Karena satu meter lari ducting 200 x 200 mm dan 600 x 400 mm memakai jumlah plat yang jauh berbeda. Perbandingan yang adil memakai luas selimut, yaitu keliling penampang dikali panjang jalur ditambah luas fitting.
+
+### Kapan sebaiknya memakai BJLS dan kapan memakai PU
+
+BJLS lebih tepat untuk saluran utama dekat mesin, kitchen exhaust, dan jalur bertekanan tinggi. PU lebih efisien untuk jalur distribusi panjang di atas plafon yang ruang pemasangannya sempit.
+
+### Apakah ducting PU masih perlu insulasi tambahan
+
+Panel PU sudah membawa inti insulasi, sehingga umumnya tidak perlu glasswool tambahan. Yang tetap perlu diperhatikan adalah kerapatan sambungan dan proteksi lapisan foil pada area terbuka atau dekat ruang mesin.
+
+### Apa yang wajib ada dalam penawaran ducting
+
+Volume selimut dengan satuan jelas, ketebalan plat atau panel, daftar fitting dan aksesori dengan jumlah, pekerjaan bongkar dan akses kerja, serta rencana uji debit udara setelah pemasangan.
+
+### Apakah pekerjaan ducting bisa dilakukan di gedung yang beroperasi
+
+Bisa, dengan pembagian zona dan pekerjaan di luar jam operasional. Pembongkaran plafon yang sudah terpasang dan koordinasi izin kerja menambah komponen biaya yang sebaiknya muncul sejak penawaran.
 
 ## Checklist memilih penyedia fabrikasi
 

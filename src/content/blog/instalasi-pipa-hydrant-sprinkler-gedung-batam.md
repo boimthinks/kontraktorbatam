@@ -16,6 +16,7 @@ targetSectors:
   - gedung-perkantoran
 author: "Tim Teknis Kontraktor Batam"
 pubDate: 2026-12-11
+updatedDate: 2026-12-19
 draft: false
 ---
 
@@ -47,6 +48,18 @@ Beberapa ketentuan yang mempengaruhi umur jaringan:
 - Setiap segmen yang tertanam diberi tanda dan gambar as built.
 
 Pipa galvanis sering dipertimbangkan karena harganya lebih murah, tetapi lapisan zinc di bagian dalam bisa larut pada air yang menggenang lama. Pada jaringan yang jarang dialiri, endapan dan karat dalam pipa justru menyumbat head sprinkler saat dibutuhkan.
+
+## Perbandingan material pipa untuk jaringan hydrant
+
+Tiga material yang paling sering muncul dalam penawaran di Batam punya wilayah pemakaian yang berbeda.
+
+| Material | Posisi pemakaian | Kekuatan tekanan | Sambungan | Kelemahan yang sering muncul |
+|---|---|---|---|---|
+| Black steel Schedule 40 | Jalur di atas tanah, riser, header pompa | Paling tinggi, mampu menahan tekanan kerja 7 sampai 12 bar | Groove coupling atau las | Berat, perlu cat dan penyangga rapat |
+| HDPE | Jalur tanam di halaman dan luar gedung | Mengikuti kelas tekanan pipa | Butt fusion atau fitting mekanis | Tidak cocok untuk bagian yang naik ke pilar |
+| Galvanis | Jalur air bersih, jarang untuk hydrant | Sedang | Ulir atau fitting | Zinc dalam larut pada air menggenang, karat menyumbat head |
+
+Pilihan yang paling aman untuk jaringan proteksi kebakaran adalah black steel Schedule 40 pada seluruh jalur bertekanan di atas tanah, dengan HDPE hanya untuk jalur tanam yang kelas tekanannya dihitung benar. Bagian pipa tanam yang naik ke pilar hydrant tetap memakai baja.
 
 ## Pilar hydrant, box hydrant, dan jangkauan selang
 

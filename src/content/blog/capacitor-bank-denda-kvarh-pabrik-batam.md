@@ -15,6 +15,7 @@ targetSectors:
   - mall-pusat-perbelanjaan
 author: "Tim Teknis Kontraktor Batam"
 pubDate: 2026-12-09
+updatedDate: 2026-12-19
 draft: false
 ---
 
@@ -127,6 +128,28 @@ Total biaya pemasangan tidak hanya harga kapasitor. Komponen yang mempengaruhi a
 - Pekerjaan di area bertegangan dengan penghentian singkat.
 
 Penawaran yang mencantumkan kapasitas, jumlah step, dan jenis reactor memberi dasar yang jelas untuk menilai apakah selisih harga berasal dari komponen atau dari kapasitas yang dikurangi.
+
+## Pertanyaan yang sering muncul
+
+### Apakah capacitor bank langsung menghapus denda kVArh
+
+Tidak serta merta. Kapasitas harus dihitung dari data tagihan dan pengukuran, lalu hasilnya dinilai setelah dua sampai tiga siklus penagihan. Panel yang dipasang tanpa perhitungan sering hanya memindahkan masalah, bukan menyelesaikannya.
+
+### Apakah kapasitas kapasitor lebih besar selalu lebih baik
+
+Tidak. Kapasitas berlebih membuat faktor daya melewati batas ke arah sebaliknya saat beban pabrik rendah, dan memunculkan risiko lonjakan tegangan. Karena itu kapasitas dibagi ke beberapa step yang bekerja bertahap.
+
+### Kapan detuned reactor benar-benar dibutuhkan
+
+Saat jaringan punya banyak beban non linear, misalnya inverter motor, mesin las, power supply kontrol, dan lampu LED. Pada kondisi itu kapasitor tanpa reactor bekerja lebih panas dan umurnya lebih pendek.
+
+### Apakah pabrik harus berhenti produksi saat pemasangan
+
+Umumnya hanya perlu penghentian singkat untuk penyambungan panel. Pekerjaan di area bertegangan tetap mengikuti prosedur keselamatan dan sebaiknya dijadwalkan bersama tim maintenance.
+
+### Bagaimana menilai apakah panel bekerja
+
+Dengan mencatat cos phi sebelum dan sesudah pemasangan, memeriksa arus tiap step pada beban normal, lalu membandingkan tagihan dua sampai tiga bulan setelah panel beroperasi.
 
 ## Checklist memilih penyedia jasa
 
