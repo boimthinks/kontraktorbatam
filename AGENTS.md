@@ -83,3 +83,32 @@ Cara menulis yang benar, jangan pernah menulis `href="/path"` langsung:
 - [x] `target="domainesia"` + `target_dir="kontraktorbatam.web.id"` di `_workflow/situs.py`.
 - [x] Optimasi PageSpeed: CSS di-inline (`inlineStylesheets: 'always'`), font subset latin saja + `preload`, three.js ditunda ke idle dan hanya untuk layar >= 768px, loop three/scroll dihentikan saat tidak terlihat, reflow per frame dihapus.
 - [ ] Terbitkan artikel gelombang 1 (1 draft sudah ada di `src/content/blog`).
+
+---
+
+## Standar Wajib Artikel dan Draft (rujukan AGENTS.md induk)
+
+Berlaku untuk semua artikel dan draft di project ini. Rujukan lengkap:
+`AGENTS.md` induk bagian `Standar Wajib Artikel dan Draft`.
+
+- Draft baru wajib `draft: true`; jangan ubah manual, terbitkan lewat
+  `python3 _workflow/terbit.py terbit --site kontraktorbatam.web.id`.
+- Judul SEO 50-60 karakter, description/meta 110-160 karakter, tanpa em dash,
+  en dash, emoji, atau pola AI. Semua fakta dari `SUMBER-PENGETAHUAN.md`.
+- Gambar lokal `.webp` dengan nama file = slug artikel; `imgPrompt` bahasa
+  Inggris satu paragraf.
+- Artikel pilar (>=600 kata, intent komersial) wajib punya minimal satu tabel
+  komparasi markdown (3-4 kolom, baris `|---|`) dan blok FAQ minimal 3
+  pertanyaan (disarankan 4-6) sejak tahap draft, bukan menunggu terbit.
+- FAQ project ini: FAQ teks badan koleksi `blog` (schema `blog` tidak punya
+  field `faq`), dengan heading `## Pertanyaan yang Sering Diajukan Seputar
+  <topik>` lalu tiap pertanyaan `### <pertanyaan>` dan paragraf jawaban.
+  `FAQPage` JSON-LD DILARANG ditambahkan.
+- Audit wajib sebelum draft dianggap selesai (dari folder induk):
+  `python3 _workflow/audit_pilar.py --draft --site kontraktorbatam.web.id --rinci`,
+  `python3 _workflow/audit_teknis.py --site kontraktorbatam.web.id --rinci`,
+  `python3 _workflow/cek_tautan.py --site kontraktorbatam.web.id`,
+  `python3 _workflow/status.py --stok`. Wajib 0 kurang tabel/FAQ, 0 judul
+  kembar, 0 judul/description di luar rentang, 0 tautan internal rusak.
+  Gambar yang belum ada dicatat menunggu Fase B.
+- Wajib lolos enam butir Gerbang Kepatuhan Spam Google di `AGENTS.md` induk.
