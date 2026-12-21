@@ -15,8 +15,8 @@ targetSectors:
   - gedung-perkantoran
   - apartemen-hunian-bertingkat
 author: "Tim Teknis Kontraktor Batam"
-pubDate: 2026-12-16
-draft: true
+pubDate: 2026-12-21
+draft: false
 ---
 
 Panel listrik yang bermasalah jarang memberi tanda sebelum gagal. Tidak ada suara, tidak ada bau, dan tidak ada perubahan yang terlihat dari luar. Yang berubah hanya suhu di sambungan tertentu, dan perubahan itu tidak bisa dirasakan tangan dengan aman.
