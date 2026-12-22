@@ -14,8 +14,8 @@ secondaryService: fabrikasi-ducting
 targetSectors:
   - pabrik-kawasan-industri
 author: "Tim Teknis Kontraktor Batam"
-pubDate: 2026-12-17
-draft: true
+pubDate: 2026-12-23
+draft: false
 ---
 
 Di banyak pabrik Batam, ruang produksi terasa lebih panas daripada halaman di luar. Pekerja mengeluh pusing pada shift siang, produktivitas turun, dan tingkat absensi naik. Manajemen lalu memasang kipas angin besar di beberapa titik, dan suhu turun sedikit tanpa menyelesaikan masalah.
