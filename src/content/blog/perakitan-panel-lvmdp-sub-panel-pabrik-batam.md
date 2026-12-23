@@ -15,8 +15,8 @@ targetSectors:
   - pabrik-kawasan-industri
   - gedung-perkantoran
 author: "Tim Teknis Kontraktor Batam"
-pubDate: 2026-12-23
-draft: false
+pubDate: 2026-12-18
+draft: true
 ---
 
 Panel distribusi utama yang dirakit tanpa perhitungan cadangan beban dan tanpa memperhatikan iklim pesisir biasanya baru menunjukkan masalah setelah enam bulan beroperasi. Baut sambungan busbar mulai panas, ruang di dalam boks terlalu sempit saat ada penambahan mesin baru, dan pintu panel mulai berkarat di area engsel akibat udara garam kawasan industri.
