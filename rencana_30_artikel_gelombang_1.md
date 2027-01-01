@@ -139,15 +139,15 @@ Untuk memaksimalkan efek SEO dari 30 artikel di atas, terapkan pola distribusi t
 | 4 | - | belum ditulis |
 | 5 | `dak-beton-bocor-bangunan-pesisir-batam` | draft ditulis, menunggu jadwal terbit |
 | 6 | - | belum ditulis |
-| 7 | - | belum ditulis |
+| 7 | `tekanan-air-abh-lemah-ruko-apartemen-batam` | draft ditulis, menunggu jadwal terbit |
 | 8 | `instalasi-pipa-hydrant-sprinkler-gedung-batam` | draft ditulis, menunggu jadwal terbit |
 | 9 | `grease-trap-restoran-mall-hotel-batam` | draft ditulis, menunggu jadwal terbit |
-| 10 | - | belum ditulis |
+| 10 | `perbaikan-kebocoran-pipa-bawah-tanah-batam` | draft ditulis, menunggu jadwal terbit |
 | 11 | - | belum ditulis |
 | 12 | `ventilasi-ruang-produksi-pabrik-panas-batam` | draft ditulis, menunggu jadwal terbit |
 | 13 | `biaya-pasang-ac-split-duct-cassette-ruko-batam` | draft ditulis, menunggu jadwal terbit |
-| 14 | - | belum ditulis |
-| 15 | - | belum ditulis |
+| 14 | `maintenance-ahu-fcu-cooling-tower-batam` | draft ditulis, menunggu jadwal terbit |
+| 15 | `ac-ducted-tersembunyi-villa-resort-batam` | draft ditulis, menunggu jadwal terbit |
 | 16 | `perakitan-panel-lvmdp-sub-panel-pabrik-batam` | draft ditulis, menunggu jadwal terbit |
 | 17 | `capacitor-bank-denda-kvarh-pabrik-batam` | draft ditulis, menunggu jadwal terbit |
 | 18 | - | belum ditulis |
@@ -155,12 +155,12 @@ Untuk memaksimalkan efek SEO dari 30 artikel di atas, terapkan pola distribusi t
 | 20 | `biaya-rewiring-grup-mcb-ruko-komersial-batam` | draft ditulis, menunggu jadwal terbit |
 | 21 | - | belum ditulis |
 | 22 | - | belum ditulis |
-| 23 | - | belum ditulis |
-| 24 | - | belum ditulis |
-| 25 | - | belum ditulis |
+| 23 | `instalasi-sistem-barrier-gate-turnstile-batam` | draft ditulis, menunggu jadwal terbit |
+| 24 | `penarikan-kabel-fiber-optic-kantor-hotel-batam` | draft ditulis, menunggu jadwal terbit |
+| 25 | `public-address-sound-system-mall-batam` | draft ditulis, menunggu jadwal terbit |
 | 26 | `harga-fabrikasi-ducting-bjls-vs-pu-batam` | draft ditulis, menunggu jadwal terbit |
 | 27 | `kitchen-exhaust-hood-ducting-restoran-batam` | draft ditulis, menunggu jadwal terbit |
-| 28 | - | belum ditulis |
+| 28 | `ducting-exhaust-dust-collector-pabrik-batam` | draft ditulis, menunggu jadwal terbit |
 | 29 | - | belum ditulis |
 | 30 | - | belum ditulis |
 | 31 | `pasang-cctv-batam-titik-pantau-kamera` | draft ditulis, menunggu jadwal terbit |

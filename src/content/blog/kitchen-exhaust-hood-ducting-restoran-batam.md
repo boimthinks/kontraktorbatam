@@ -15,8 +15,8 @@ targetSectors:
   - mall-pusat-perbelanjaan
   - ruko-toko-komersial
 author: "Tim Teknis Kontraktor Batam"
-pubDate: 2026-12-19
-draft: true
+pubDate: 2027-01-01
+draft: false
 ---
 
 Kalau ducting exhaust dapur restoran di mall tidak memenuhi syarat pengelola, bukan hanya izin renovasi yang tertahan. Rentetan akibatnya cukup panjang: dapur tidak boleh diuji coba, grease trap ikut diminta diperiksa, dan jadwal pembukaan tertunda.
